@@ -115,3 +115,23 @@ export function pasangPopupPrioritasRTH(feature, layer, breaksPrioritas = []) {
         </div>
     `);
 }
+
+export function pasangPopupTitikRTH(feature, layer) {
+    const p = feature.properties || {};
+    const lat = p.lat !== undefined ? Number(p.lat).toFixed(5) : "-";
+    const lng = p.lng !== undefined ? Number(p.lng).toFixed(5) : "-";
+    const luas = p.estimasi_luas_ha !== undefined ? `${Number(p.estimasi_luas_ha).toFixed(2)} Ha` : "-";
+
+    layer.bindPopup(`
+        <div style="font-size:12px;min-width:225px;line-height:1.45;">
+            <div style="font-weight:700;color:#15803d;margin-bottom:4px;">${p.id_rth || "RTH"} &mdash; ${p.nama_rth || "Ruang Terbuka Hijau"}</div>
+            <table style="width:100%;font-size:12px;border-collapse:collapse;">
+                <tr><td style="padding-right:8px;"><strong>Jenis RTH</strong></td><td>${p.jenis_rth || "-"}</td></tr>
+                <tr><td style="padding-right:8px;"><strong>Kecamatan</strong></td><td>${p.kecamatan || "-"}</td></tr>
+                <tr><td style="padding-right:8px;"><strong>Estimasi Luas</strong></td><td>${luas}</td></tr>
+                <tr><td style="padding-right:8px;"><strong>Koordinat</strong></td><td>${lat}, ${lng}</td></tr>
+                <tr><td style="padding-right:8px;"><strong>Sumber</strong></td><td>${p.sumber || "Digitasi Citra & OSM"}</td></tr>
+            </table>
+        </div>
+    `);
+}

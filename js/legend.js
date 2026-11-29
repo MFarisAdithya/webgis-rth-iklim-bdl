@@ -99,8 +99,8 @@ export const BLOK_LEGENDA = {
     <div class="legend-item"><span class="swatch swatch-line" style="background:#cbd5e1;height:1.5px;"></span><span>Jalan Lingkungan / Permukiman</span></div>
   `,
     "P6 - Titik RTH Eksisting": `
-    <div style="margin-top:6px;font-weight:600;color:#334155;">P6 - Titik RTH Eksisting</div>
-    <div class="legend-item"><span class="swatch swatch-circle" style="background:#14532d;"></span><span>Titik RTH Eksisting</span></div>
+    <div style="margin-top:6px;font-weight:600;color:#334155;">P6 - Titik RTH Eksisting (30 Lokasi)</div>
+    <div class="legend-item"><span class="swatch swatch-circle" style="background:#15803d;border:1px solid #ffffff;"></span><span>Taman / Hutan Kota / RTH (Digitasi)</span></div>
   `
 };
 

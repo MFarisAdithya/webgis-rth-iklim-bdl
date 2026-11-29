@@ -19,7 +19,8 @@ import {
     pasangPopupJalan,
     pasangPopupP3,
     pasangPopupPrioritasRTH,
-    pasangPopupTipologi
+    pasangPopupTipologi,
+    pasangPopupTitikRTH
 } from "./popups.js";
 import {
     ambilFiturP5,
@@ -238,15 +239,16 @@ async function muatGeoJSON(path, options = {}) {
 
         const p6TitikRTH = await muatGeoJSON("data/p6_titik_rth.geojson", {
             pane: "paneTitik",
+            onEachFeature: pasangPopupTitikRTH,
             pointToLayer: (feature, latlng) =>
                 L.circleMarker(latlng, {
                     pane: "paneTitik",
-                    radius: 5,
-                    fillColor: "#14532d",
+                    radius: 6,
+                    fillColor: "#15803d",
                     color: "#ffffff",
-                    weight: 1,
+                    weight: 1.5,
                     opacity: 1,
-                    fillOpacity: 0.9
+                    fillOpacity: 0.95
                 })
         });
 

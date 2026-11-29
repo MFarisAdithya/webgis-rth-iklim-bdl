@@ -1,490 +1,605 @@
 {
-"type": "FeatureCollection",
-"name": "p6_titik_rth",
-"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
-"features": [
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.256728527541256,-5.326805689080795]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.256638311324892,-5.326896191099085]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.256548113841546,-5.327031925301999]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.244982208901519,-5.349262703813681]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.24586120378504,-5.350972355894996]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.250812750799639,-5.354604865913191]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.26585694026916,-5.356474105757788]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.263382116743671,-5.360486221701059]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.262025261409434,-5.361494370755757]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.230854659428047,-5.364042086040191]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.259550796801676,-5.366117157590188]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.260733273741465,-5.366184256727775]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.288753941020019,-5.367811323256391]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.289058718629633,-5.368133457331636]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.207105198011703,-5.375358665272354]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.308994619124178,-5.375270347298579]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.207195520350353,-5.375539563769151]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.308253805233264,-5.375417725747401]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.309889737524287,-5.375340568286347]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.309616110713179,-5.37543472290292]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.307836611794883,-5.375938103612655]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.309732568930514,-5.376898322575332]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.309822875341993,-5.376988740570447]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.309913204656027,-5.377124390463825]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.310003534011003,-5.377260040340918]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.309913685095253,-5.378074260630537]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.306484021277939,-5.378573544974681]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.228394533673935,-5.378707299618918]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.225859429134445,-5.377160781559278]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.227866651678397,-5.379105540647723]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.279503005226999,-5.378801533385664]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.3100094322036,-5.379006492153283]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.22916654063016,-5.379430725509848]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.309914463131804,-5.379612145599687]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.227686474159711,-5.380035582444565]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.227912287429632,-5.380462490241596]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.228533648600262,-5.379761380694644]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.229421036156253,-5.380694547175686]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.209995493530258,-5.381011712177146]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.209905278048325,-5.381147440068227]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.283323258237914,-5.380173749278145]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.278684951236144,-5.381526964555132]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.209800086014454,-5.381479179619149]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.27911221467221,-5.380887172104599]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.209724970915929,-5.381780753955803]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.278504551465957,-5.381798439273762]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.278594854281494,-5.381888862092079]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.21049405837843,-5.38116757081574]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.278685198303322,-5.382069748962608]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.281646771753159,-5.380758698512729]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.283212160261854,-5.382050265256981]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.280264025744259,-5.381855057794667]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.217397610005321,-5.382795791237442]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.216611845611766,-5.381878332457151]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.309871163893078,-5.383230721114547]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.30058912298631,-5.382960628363105]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.20767110593188,-5.379107326385975]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.285890649553309,-5.384056620272855]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.30163003262966,-5.384149933381287]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.307911791987351,-5.380041911075596]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.197209791793412,-5.385422901430696]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.284259438568569,-5.384071442127513]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.197164889849901,-5.386134786240379]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.261087398733409,-5.389676534677635]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.260341605120828,-5.389825643947458]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.269115007791129,-5.389773477354122]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.257028966531252,-5.39077120254903]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.189892925413375,-5.393019706447023]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.188968850891882,-5.395312005892532]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.227150909113888,-5.39620358393524]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.227060678617278,-5.396294082044093]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.190300699251097,-5.39675902424344]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.190458789003287,-5.397166065455249]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.19063936035954,-5.397301705750929]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.293694282071428,-5.396337994994465]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.201968061418654,-5.398835943962731]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.195469119361178,-5.39919992772912]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.223538671470934,-5.39613636203267]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.283621202591306,-5.399749520815269]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.241632351632362,-5.39885898319476]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.291041610654801,-5.400165812767042]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.283928895895883,-5.400408908491802]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.195854320356915,-5.399998953769881]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.194979932509554,-5.401771863452169]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.195242567627744,-5.401282765352053]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.19887166446415,-5.400296315228641]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.251596120689527,-5.401789472440357]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.198952314540847,-5.40244508268223]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.253029437311369,-5.403026427342044]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.25392945148738,-5.403265644662352]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.205811875095208,-5.403618337909249]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.224999254142674,-5.40175111886611]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.29455380692248,-5.403931941432523]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.316720826232583,-5.404142416742048]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.321526952806082,-5.406111997993288]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.193719187613169,-5.406336546464962]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.322971478529126,-5.406654012763052]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.322991697232695,-5.406955547498419]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.281946185781678,-5.40712678378374]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.282864434897519,-5.406161642801403]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.32177719037503,-5.407067764696315]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.322949499614339,-5.407762204158184]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.245846256541924,-5.407344029611959]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.282307687344968,-5.408076487493179]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.327169623741781,-5.408189644917622]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.282307792142191,-5.408302647396653]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.325642054928409,-5.407315521323452]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.196539365740691,-5.408501467127954]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.216323668695765,-5.408782091260329]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.196645683156376,-5.4088792551521]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.3265381071419,-5.408823230506218]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.199469978498172,-5.408381507522816]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.326222227231625,-5.408913864108147]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.216267296565519,-5.408906499951954]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.326859069099967,-5.408858237908174]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.321815077237304,-5.408834673942454]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.326628760455421,-5.409546890573607]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.312555830433524,-5.409254313538388]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.238932064282324,-5.409573554349229]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.232370027124361,-5.41008573454797]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.3210934606862,-5.410161459718013]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.239522775857836,-5.410673123006349]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.329885313030672,-5.410566073886961]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.239613113249248,-5.410854015864767]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.329066608910651,-5.410812062797527]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.232933356880253,-5.410715268546025]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.310105582712723,-5.41093912841989]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.191907534086525,-5.411504245116688]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.238399784323391,-5.410898253651279]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.326290870695374,-5.411270021995846]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.335325763265459,-5.412165586111978]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.329067440087741,-5.412349943229024]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.327524429638572,-5.410342338595511]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.308391917242119,-5.411673721930631]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.191411390089613,-5.412529666949013]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.330060804669486,-5.413163575218874]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.328977488263703,-5.412930863460854]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.229236800152492,-5.41292101926257]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.201641989472733,-5.413642078468889]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.248717204889431,-5.413526002424875]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.33385221792382,-5.413613816072081]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.204622106208305,-5.411607535992479]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.334607092082862,-5.413473592444637]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.332833095977875,-5.412763569119134]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.339268673904414,-5.414515442530848]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.219851070327465,-5.414349409167727]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.19922013427977,-5.414577679444791]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.199957324856712,-5.414607591428434]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.245211148576601,-5.414651275387348]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.219936467687063,-5.414751442124976]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.220026767326246,-5.414841873724867]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.339381729207361,-5.414914926240819]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.30496291130828,-5.415292572139805]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.220704603107436,-5.41525488491842]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.287514166959852,-5.416343267486988]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.288269171470517,-5.416441596513345]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.288539993017551,-5.416486699506224]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.288810836074106,-5.416577034318276]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.199106830209558,-5.416424341346151]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.194493117670163,-5.416829520496585]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.288756791995198,-5.416821312632413]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.237934437985189,-5.417334180891294]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.245764327663267,-5.416120975196989]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.330311604047168,-5.410862935613078]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.244219485394567,-5.417817923994352]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.290631615012146,-5.417414031243096]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.244129254482147,-5.417908424606524]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.291530005162357,-5.417719833571181]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.191729053152443,-5.418017748931761]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.244039023542854,-5.417998925206192]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.281306395789485,-5.417866447045511]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.190979900459666,-5.418235100586537]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.191312892066634,-5.41824906772146]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.243865836443575,-5.416049586457954]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.191413259019242,-5.418470171534935]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.185269505798189,-5.407573342358269]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.242685279402252,-5.418662873698085]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.183289251077539,-5.418744079231164]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.236524602307981,-5.418850009805452]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.193453257629315,-5.418312400538108]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.234651644617969,-5.419088207412205]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.29889192617955,-5.419240825787973]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.2997345076014,-5.419421336794103]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.291567474736837,-5.418930155005135]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.233749213263152,-5.419721806561995]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.235099118397827,-5.419100957266222]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.194573060464137,-5.419826132069142]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.18418489378648,-5.419360775791685]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.311785429973085,-5.41995803194509]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.300566249261578,-5.419155741268293]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.235058233015337,-5.420083156755127]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.287864684275732,-5.420060345211999]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.311469541731114,-5.420048658292776]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.299164678735849,-5.419988207828244]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.235193669451874,-5.420173568419324]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.311830656295001,-5.420138936059813]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.310589518927799,-5.42020742202292]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.311274055785248,-5.420229686281774]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.298561480208221,-5.42032655467016]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.285145468247961,-5.420242560228412]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.311898530647454,-5.420478139981388]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.194070401014997,-5.420644781937606]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.300259075481549,-5.420592693395944]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.283829854470952,-5.420311740762239]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.310928425351932,-5.420998805498498]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.311289563593192,-5.42113431539989]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.196288616498279,-5.421273010242471]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.310914368711522,-5.421382093180707]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.196053983928877,-5.420667169369509]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.293359314926292,-5.421122183542463]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.239307899509768,-5.421709847907796]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.293416991518072,-5.42186695614598]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.196300111852224,-5.421928874151958]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.290754274193006,-5.422230097040539]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.29299223400227,-5.422269378199742]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.236909671308567,-5.422524969999371]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.189575418149275,-5.422320037646043]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.231376560278534,-5.423359382931787]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.240566038078441,-5.423822335064851]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.231494281171436,-5.424336352223754]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.184013108938601,-5.424411464681033]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.239799067499689,-5.424604509092442]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.303006028437608,-5.424563219793802]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.337153243096836,-5.4250103875204]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.284510450651553,-5.424937460449557]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.240286362204216,-5.424886351217052]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.201976200514679,-5.424787944744206]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.336803619390452,-5.425304588630511]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.200703102760329,-5.425458056954701]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.291494120087719,-5.424002795251294]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.239528748197941,-5.425835575980029]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.23703696398546,-5.425952042672523]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.316618014749523,-5.426287979253085]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.199923567917466,-5.426326522815725]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.316428513395579,-5.426405681209848]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.297635016779807,-5.427039425969287]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.298101650463991,-5.426546694268864]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.195869446618502,-5.427726280079138]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.241986312492799,-5.425051226512512]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.19487216887353,-5.427663492685951]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.319146467420666,-5.428095922247214]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.320968770589644,-5.427072574872876]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.220382930765624,-5.427988155125607]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.194936831618122,-5.4282392136971]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.194515585592441,-5.428269504254178]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.194846591583044,-5.428329707287058]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.331964687781579,-5.428360407998436]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.316077678942406,-5.428730780489905]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.247916802461447,-5.428418025727272]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.283400655597347,-5.429065172013547]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.325556136278593,-5.429268529849578]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.325285230027021,-5.429079524663127]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.215411862571514,-5.4292931629967]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.315671824535059,-5.429409469986807]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.330478625527746,-5.429008539192387]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.31670084642866,-5.429336560599466]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.318425223857147,-5.429815111527041]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.325200092373692,-5.429903141362992]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.334854464383795,-5.430529937157577]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.335045053185866,-5.430570037471139]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.332765948034023,-5.430469411559064]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.323097107910158,-5.430739882900512]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.323300296460218,-5.430898085446313]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.322413946900781,-5.430754639841909]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.324058835207836,-5.430597983733906]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.322786114831658,-5.429359118491914]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.331979071508087,-5.431080766811736]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.205449167871265,-5.431211006011412]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.332130978790403,-5.429341062142776]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.200421689180132,-5.431301903081986]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.330928232740689,-5.431346272273569]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.220589738906042,-5.431253227700389]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.214436122870069,-5.43157979151144]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.329767265693249,-5.4308614196897]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.214345885374456,-5.431670287912859]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.214255647851914,-5.431760784301591]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.214255679805802,-5.431851248661249]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.218408141520243,-5.432030689991817]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.204777623390271,-5.432578252025329]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.204900975536106,-5.43287221955421]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.193042735274531,-5.43312490424249]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.331581441876224,-5.432834449774115]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.289203452239931,-5.426170437320465]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.280256987246673,-5.42846764414955]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.31847225786413,-5.433433631344947]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.204314898705405,-5.433383833954672]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.203734895559975,-5.433734539059333]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.318517582425827,-5.433795461871897]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.219582398423654,-5.434110943916906]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.314722447718026,-5.433605294889899]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.26425391590476,-5.433995751792101]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.317810733859432,-5.431751781890172]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.216867830004716,-5.432371362429496]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.209382594118225,-5.436104784184078]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.337286388192993,-5.429786397597518]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.331878924346967,-5.436592633046202]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.19990449249326,-5.436922178122874]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.320047478614669,-5.435710368897806]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.200333313986874,-5.437035116447426]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.20044620429654,-5.437193391714062]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.245263285264343,-5.435632075454343]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.198353578061159,-5.43721053135257]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.198941836534345,-5.437616056990105]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.198550674465068,-5.437646340658961]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.309447481245201,-5.437599653423324]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.310707208191999,-5.437705917595944]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.199648088804139,-5.43739005938028]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.309537889558115,-5.437870998066336]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.31129835789136,-5.438277178702744]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.250456395693689,-5.438350739045384]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.246391930335406,-5.438100878370947]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.311388697389546,-5.438412827561826]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.191901457695991,-5.438274077083952]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.312311539869938,-5.438028835585506]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.333873364874108,-5.437101240282465]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.33392876873512,-5.439067344235575]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.28677964918856,-5.439150044270885]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.311350345695985,-5.439201700261275]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.331911021351132,-5.440256386165567]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.314040290263463,-5.440233061554836]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.218005052614032,-5.440715411816188]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.253175496782973,-5.440656438556115]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.250526446295964,-5.439020332740312]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.222771986637454,-5.440414389164109]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.24368899991714,-5.440565409301245]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.247212391080922,-5.44027357753847]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.332242358266512,-5.440889447972057]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.309252293237051,-5.424459104433983]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.328090405031091,-5.441751124720942]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.218848802184311,-5.441142331207407]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.328718055919865,-5.44178406655786]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.313329481000153,-5.442220967439525]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.328723180086357,-5.443379122885087]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.329262442352871,-5.442512233740876]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.328921863366418,-5.443541848763982]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.33032499051383,-5.443402370686529]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.315002330911426,-5.443876461579997]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.326840859220425,-5.443251608268647]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.289185161458377,-5.444394492963715]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.207761145274333,-5.446056426436103]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.286300552541988,-5.446542607796601]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.291324555937337,-5.446686154365287]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.292346083307194,-5.447378272794444]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.294707168736593,-5.44726997702899]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.282055364781343,-5.447835499482784]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.281829728386853,-5.447926068987623]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.293210720183851,-5.44748348718803]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.281795470364059,-5.448165108812433]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.282273329069071,-5.448372859125799]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.328931342875165,-5.447193837289249]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.222025056766725,-5.448765266492951]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.307609653875645,-5.447828913069995]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.320084117424173,-5.448316562492631]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.307260008381817,-5.44957816199636]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.295568584093601,-5.448800103115698]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.298576005168897,-5.449817737228002]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.299755226668964,-5.450212831639043]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.300848402545128,-5.450947402225037]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.301285054125955,-5.451625661565507]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.198374908329484,-5.452211170264732]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.302126009839995,-5.451630001205621]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.324015840787965,-5.452293620881235]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.247285311184513,-5.452781074775248]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.266923657898246,-5.453691169112299]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.26662169522497,-5.454084544324701]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.266260645212967,-5.454175168212184]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.266712014293361,-5.454190045572181]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.266170452449217,-5.454356136057253]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.307235187027402,-5.454023816930307]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.32682222663793,-5.454495858062585]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.249973312580863,-5.454044810332054]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.306735147600548,-5.454666364015302]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.306883606297035,-5.454969987664383]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.326758567385653,-5.455019826932253]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.264997326453724,-5.45530652573018]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.267524980839596,-5.455350638614605]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.265087658679278,-5.455442181872577]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.265177931363297,-5.455442142073734]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.265268204046635,-5.455442102261341]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.265177971085095,-5.455532606023858]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.308659485039371,-5.455994333337901]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.267164370491045,-5.45643636634612]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.264364938241584,-5.455874392528639]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.265182508381997,-5.456153030124341]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.264494981577798,-5.456683091574736]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.309761881768537,-5.456619473140223]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.326744388800392,-5.456621791921491]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.266585905448963,-5.456666894981831]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.26463700888317,-5.457070731795818]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.325661346144599,-5.45704077309739]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.24035360302571,-5.457171394556097]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.264185842151122,-5.457523250067482]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.240209345385267,-5.457622199591875]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.251188361109271,-5.457354594411989]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.239992942125397,-5.458257108249216]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.266496521173735,-5.458098937853848]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.23978233441585,-5.45833257908052]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.240591049170831,-5.458373718643074]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.264051426965196,-5.458274506973979]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.265450459797009,-5.459331972120096]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.266758151898657,-5.456220076888295]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.265540772864654,-5.459422396174247]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.239541977832445,-5.459270486439314]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.240173992670563,-5.459523533747074]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.239118997634023,-5.459716190751597]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.240083863164813,-5.459885426272778]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.239241411873664,-5.460142077318215]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.246619468575645,-5.460052621365597]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.240377553936412,-5.460642945898583]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.239452271585279,-5.460699855458662]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.239560671803616,-5.460880740501755]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.239813474052411,-5.460971103771259]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.239903783712478,-5.461061531840484]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.235300141759296,-5.461877529941367]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.235119840891898,-5.462510849608636]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.253076160165918,-5.464511853338421]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.252964865091627,-5.46461442613762]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.248481248021093,-5.464615092329273]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.253080487093527,-5.464938743915216]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.248256109473246,-5.465943197816497]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.252002590052484,-5.466167796671386]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.251641549169506,-5.466303644193165]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.252183233442963,-5.466393880867551]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.25227350785805,-5.466393842930004]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.252277835572244,-5.46594943658064]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.251573881124571,-5.466394136590841]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.248301470265048,-5.466485963374841]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.252318682937243,-5.466484287965663]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.2478254472354,-5.466412144076187]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.252454132471385,-5.466574695031056]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.248211270321335,-5.466666928790833]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.25224351734947,-5.466635092936881]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.247759554514332,-5.465831766486377]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.25179760137614,-5.466599642840912]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.248211344836534,-5.466847856864992]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.251760868526389,-5.466863701227373]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.24847278946045,-5.467147708422448]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.247489371639418,-5.467390939367724]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.247850683978257,-5.467910958544997]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.248911467395189,-5.468046215499664]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.248753552054083,-5.468204593067401]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.249870220986651,-5.467528325231757]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.251664974442846,-5.467614743166104]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.248463099166457,-5.46793821122477]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.250739670826775,-5.468384694410749]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.250649433737934,-5.468475196146459]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.249487034055576,-5.468204288522615]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.250457559961816,-5.46837915824127]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.250378628318956,-5.468520541236868]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.250378684712331,-5.468656237261745]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.25037872230871,-5.468746701277989]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.249313442683217,-5.469403073627666]}},
-{"type":"Feature","properties":{"DN":4,"TL":"rawa"},"geometry":{"type":"Point","coordinates":[105.250289180519061,-5.470510787221216]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.322326417825963,-5.452899835332182]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.243069677302998,-5.476710545197603]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.2479459617293,-5.480055715554485]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.248036294206912,-5.480191374158402]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.247946148281358,-5.480508035545403]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.247705771143217,-5.481382620514588]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.246820171425668,-5.481314061380437]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.247585489166937,-5.481593752974399]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.251676745263779,-5.484604957181119]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.26041108520721,-5.488699420040735]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.219639529992222,-5.443560364429164]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.326352890948627,-5.495660890339166]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.324552487025997,-5.495606240257717]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.333992692116894,-5.504348524247372]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.334354062621784,-5.504800637939767]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.334645144777895,-5.504361631574146]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.334534672229694,-5.50489099985266]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.334805612044107,-5.505071774223302]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.336639079367956,-5.506216312478909]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.337479662392013,-5.508218386194639]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.337515886705063,-5.508417384744176]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.343820329525542,-5.509760083748668]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.337139815968811,-5.49533028050277]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.345824420041836,-5.513207164921277]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.346829920172155,-5.513653676347265]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.344606778675086,-5.515198060098307]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.345006114528132,-5.515225663465509]}},
-{"type":"Feature","properties":{"DN":2,"TL":"vegetasi"},"geometry":{"type":"Point","coordinates":[105.349337712049476,-5.514968030210703]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.34381357178377,-5.513347959223134]}},
-{"type":"Feature","properties":{"DN":11,"TL":"padang rumput"},"geometry":{"type":"Point","coordinates":[105.344998389981143,-5.517411518931426]}}
-]
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-01",
+        "nama_rth": "Taman Gajah (Lampung Elephant Park)",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Enggal",
+        "estimasi_luas_ha": 1.45,
+        "lat": -5.42162,
+        "lng": 105.25812,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.25812,
+          -5.42162
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-02",
+        "nama_rth": "Lapangan Korpri & Taman Kantor Gubernur",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Telukbetung Selatan",
+        "estimasi_luas_ha": 2.8,
+        "lat": -5.44278,
+        "lng": 105.25725,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.25725,
+          -5.44278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-03",
+        "nama_rth": "Taman Saburai Enggal",
+        "jenis_rth": "Lapangan Publik",
+        "kecamatan": "Enggal",
+        "estimasi_luas_ha": 2.1,
+        "lat": -5.4231,
+        "lng": 105.25915,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.25915,
+          -5.4231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-04",
+        "nama_rth": "PKOR Way Halim (Pusat Kegiatan Olahraga)",
+        "jenis_rth": "Lapangan Publik",
+        "kecamatan": "Way Halim",
+        "estimasi_luas_ha": 12.5,
+        "lat": -5.3832,
+        "lng": 105.2804,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2804,
+          -5.3832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-05",
+        "nama_rth": "Hutan Kota Kampus Universitas Lampung",
+        "jenis_rth": "Hutan Kota",
+        "kecamatan": "Rajabasa",
+        "estimasi_luas_ha": 18.4,
+        "lat": -5.3638,
+        "lng": 105.2412,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2412,
+          -5.3638
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-06",
+        "nama_rth": "Embung & RTH Kebun Raya Unila",
+        "jenis_rth": "RTH Pendidikan / Kampus",
+        "kecamatan": "Rajabasa",
+        "estimasi_luas_ha": 4.2,
+        "lat": -5.3674,
+        "lng": 105.2458,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2458,
+          -5.3674
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-07",
+        "nama_rth": "Taman Diponegoro Telukbetung",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Telukbetung Utara",
+        "estimasi_luas_ha": 0.65,
+        "lat": -5.43685,
+        "lng": 105.25645,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.25645,
+          -5.43685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-08",
+        "nama_rth": "Taman Tugu Adipura Bandar Lampung",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Enggal",
+        "estimasi_luas_ha": 0.45,
+        "lat": -5.42018,
+        "lng": 105.25848,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.25848,
+          -5.42018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-09",
+        "nama_rth": "Stadion Pahoman & RTH Sekitarnya",
+        "jenis_rth": "Lapangan Publik",
+        "kecamatan": "Telukbetung Utara",
+        "estimasi_luas_ha": 3.9,
+        "lat": -5.42825,
+        "lng": 105.2654,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2654,
+          -5.42825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-10",
+        "nama_rth": "Taman Makam Pahlawan Tanjungkarang",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Tanjungkarang Pusat",
+        "estimasi_luas_ha": 2.4,
+        "lat": -5.4052,
+        "lng": 105.2589,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2589,
+          -5.4052
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-11",
+        "nama_rth": "Taman Wisata Lembah Hijau",
+        "jenis_rth": "Taman Wisata Alam",
+        "kecamatan": "Tanjungkarang Barat",
+        "estimasi_luas_ha": 15.0,
+        "lat": -5.4158,
+        "lng": 105.2248,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2248,
+          -5.4158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-12",
+        "nama_rth": "Taman Wisata Alam Wira Garden",
+        "jenis_rth": "Taman Wisata Alam",
+        "kecamatan": "Telukbetung Barat",
+        "estimasi_luas_ha": 12.0,
+        "lat": -5.4445,
+        "lng": 105.2335,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2335,
+          -5.4445
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-13",
+        "nama_rth": "Taman Hutan Rakyat Wan Abdul Rachman (Pintu Kemiling)",
+        "jenis_rth": "Hutan Kota",
+        "kecamatan": "Kemiling",
+        "estimasi_luas_ha": 25.0,
+        "lat": -5.3982,
+        "lng": 105.1975,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.1975,
+          -5.3982
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-14",
+        "nama_rth": "Lapangan Kalpataru Kemiling",
+        "jenis_rth": "Lapangan Publik",
+        "kecamatan": "Kemiling",
+        "estimasi_luas_ha": 1.8,
+        "lat": -5.3905,
+        "lng": 105.2178,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2178,
+          -5.3905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-15",
+        "nama_rth": "RTH Kampus UIN Raden Intan Lampung",
+        "jenis_rth": "RTH Pendidikan / Kampus",
+        "kecamatan": "Sukarame",
+        "estimasi_luas_ha": 14.2,
+        "lat": -5.3819,
+        "lng": 105.2985,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2985,
+          -5.3819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-16",
+        "nama_rth": "RTH & Embung Kampus ITERA (Batas Sukarame)",
+        "jenis_rth": "RTH Pendidikan / Kampus",
+        "kecamatan": "Sukarame",
+        "estimasi_luas_ha": 9.5,
+        "lat": -5.3601,
+        "lng": 105.3112,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.3112,
+          -5.3601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-17",
+        "nama_rth": "Taman UMKM Bung Karno Gatot Subroto",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Enggal",
+        "estimasi_luas_ha": 0.75,
+        "lat": -5.4314,
+        "lng": 105.2712,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2712,
+          -5.4314
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-18",
+        "nama_rth": "Taman Masjid Agung Al-Furqon",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Telukbetung Utara",
+        "estimasi_luas_ha": 1.3,
+        "lat": -5.4328,
+        "lng": 105.2546,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2546,
+          -5.4328
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-19",
+        "nama_rth": "Taman Sumur Putri Telukbetung",
+        "jenis_rth": "Taman Wisata Alam",
+        "kecamatan": "Telukbetung Barat",
+        "estimasi_luas_ha": 1.9,
+        "lat": -5.4396,
+        "lng": 105.2415,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2415,
+          -5.4396
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-20",
+        "nama_rth": "Lapangan Baruna Panjang",
+        "jenis_rth": "Lapangan Publik",
+        "kecamatan": "Panjang",
+        "estimasi_luas_ha": 1.6,
+        "lat": -5.4685,
+        "lng": 105.3175,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.3175,
+          -5.4685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-21",
+        "nama_rth": "Taman & RTH Pesisir Ketapang Panjang",
+        "jenis_rth": "Hutan Kota",
+        "kecamatan": "Panjang",
+        "estimasi_luas_ha": 2.2,
+        "lat": -5.4582,
+        "lng": 105.3095,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.3095,
+          -5.4582
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-22",
+        "nama_rth": "Taman Pulau Pasaran (RTH Mangrove)",
+        "jenis_rth": "Hutan Kota",
+        "kecamatan": "Telukbetung Timur",
+        "estimasi_luas_ha": 3.1,
+        "lat": -5.4612,
+        "lng": 105.2638,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2638,
+          -5.4612
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-23",
+        "nama_rth": "Taman Hutan Kota Way Kandis Tanjung Senang",
+        "jenis_rth": "Hutan Kota",
+        "kecamatan": "Tanjung Senang",
+        "estimasi_luas_ha": 4.6,
+        "lat": -5.3595,
+        "lng": 105.2778,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2778,
+          -5.3595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-24",
+        "nama_rth": "Lapangan Merdeka Tanjungkarang Timur",
+        "jenis_rth": "Lapangan Publik",
+        "kecamatan": "Tanjungkarang Timur",
+        "estimasi_luas_ha": 1.1,
+        "lat": -5.4088,
+        "lng": 105.2682,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2682,
+          -5.4088
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-25",
+        "nama_rth": "RTH Jalur Hijau Jl. Pagar Alam (Kedaton)",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Kedaton",
+        "estimasi_luas_ha": 0.85,
+        "lat": -5.3921,
+        "lng": 105.2519,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2519,
+          -5.3921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-26",
+        "nama_rth": "Taman RTH Langkapura (Bukit Asri)",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Langkapura",
+        "estimasi_luas_ha": 1.25,
+        "lat": -5.3992,
+        "lng": 105.2314,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2314,
+          -5.3992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-27",
+        "nama_rth": "RTH Saburai / Jalur Hijau Kedamaian",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Kedamaian",
+        "estimasi_luas_ha": 0.9,
+        "lat": -5.4148,
+        "lng": 105.2795,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2795,
+          -5.4148
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-28",
+        "nama_rth": "RTH Perbukitan Sukabumi (Campang Raya)",
+        "jenis_rth": "Hutan Kota",
+        "kecamatan": "Sukabumi",
+        "estimasi_luas_ha": 5.4,
+        "lat": -5.4125,
+        "lng": 105.3045,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.3045,
+          -5.4125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-29",
+        "nama_rth": "RTH & Taman Labuhan Ratu (Kampung Baru)",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Labuhan Ratu",
+        "estimasi_luas_ha": 1.15,
+        "lat": -5.3742,
+        "lng": 105.2542,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2542,
+          -5.3742
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id_rth": "RTH-30",
+        "nama_rth": "Taman Pesisir Bumi Waras (Sukaraja)",
+        "jenis_rth": "Taman Kota",
+        "kecamatan": "Bumi Waras",
+        "estimasi_luas_ha": 0.8,
+        "lat": -5.4488,
+        "lng": 105.2742,
+        "sumber": "Digitasi Citra Satelit & OSM 2026"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2742,
+          -5.4488
+        ]
+      }
+    }
+  ]
 }
