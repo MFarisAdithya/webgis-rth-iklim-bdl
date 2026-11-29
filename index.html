@@ -4,20 +4,71 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WebGIS P1–P6 Kota Bandar Lampung</title>
+    <title>WebGIS P1–P6 Kota Bandar Lampung — RTH &amp; Pulau Panas Kota</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
     <header class="topbar">
-        <h1>WebGIS RTH &amp; Iklim Kota Bandar Lampung (P1–P6)</h1>
-        <span>EPSG:4326</span>
+        <div class="topbar-brand">
+            <h1>WebGIS Pulau Panas Kota (LST) &amp; Prioritas RTH &mdash; Kota Bandar Lampung</h1>
+            <p>Kelompok IK-04 &bull; Unit Analisis: 20 Kecamatan (P1&ndash;P6)</p>
+        </div>
+        <div class="topbar-meta">
+            <span class="meta-pill">EPSG:4326</span>
+        </div>
     </header>
 
     <main class="layout">
         <div id="map"></div>
+
+        <!-- Panel Kontrol P5 Dinamis: Time-Slider, KPI, & Grafik Tren -->
+        <aside class="p5-panel" id="p5-panel">
+            <div class="p5-header">
+                <div>
+                    <span class="p5-kicker">Peta Dinamis Runtun Waktu (P5)</span>
+                    <h2 id="p5-periode-label">2026-07</h2>
+                </div>
+                <select id="p5-variabel" class="p5-select" aria-label="Pilih Variabel Iklim">
+                    <option value="suhu">Suhu Permukaan (&deg;C)</option>
+                    <option value="hujan">Curah Hujan (mm/bln)</option>
+                </select>
+            </div>
+
+            <div class="p5-slider-row">
+                <button id="p5-play-btn" class="btn-play" type="button" title="Putar Runtun Waktu">Putar</button>
+                <input id="p5-slider" type="range" min="0" max="9" step="1" value="6" />
+            </div>
+            <div class="p5-ticks" id="p5-ticks"></div>
+
+            <div class="p5-kpi-grid" id="p5-kpi">
+                <div class="kpi-box">
+                    <span>Rata-rata Kota</span>
+                    <strong id="kpi-rata">-</strong>
+                </div>
+                <div class="kpi-box">
+                    <span>Tertinggi</span>
+                    <strong id="kpi-max">-</strong>
+                </div>
+                <div class="kpi-box">
+                    <span>Terendah</span>
+                    <strong id="kpi-min">-</strong>
+                </div>
+            </div>
+
+            <div class="p5-chart-wrap">
+                <div class="p5-chart-head">
+                    <span>Grafik Tren Bulanan</span>
+                    <strong id="p5-chart-kec">Rata-rata Kota</strong>
+                </div>
+                <svg id="p5-chart" viewBox="0 0 300 108" preserveAspectRatio="none"></svg>
+            </div>
+        </aside>
     </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

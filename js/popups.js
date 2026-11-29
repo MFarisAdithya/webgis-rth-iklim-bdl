@@ -135,3 +135,33 @@ export function pasangPopupTitikRTH(feature, layer) {
         </div>
     `);
 }
+
+export function pasangPopupIklimP5(feature, layer, onSelectKecamatan) {
+    const p = feature.properties || {};
+    const kecamatan = p.NAMOBJ || p.WADMKC || "-";
+    const lst = p.suhu_permukaan_c !== null && p.suhu_permukaan_c !== undefined
+        ? `${Number(p.suhu_permukaan_c).toFixed(2)} &deg;C`
+        : "-";
+    const era = p.suhu_udara_era5_c !== null && p.suhu_udara_era5_c !== undefined
+        ? `${Number(p.suhu_udara_era5_c).toFixed(2)} &deg;C`
+        : "-";
+    const hujan = p.curah_hujan_mm !== null && p.curah_hujan_mm !== undefined
+        ? `${Number(p.curah_hujan_mm).toFixed(1)} mm`
+        : "-";
+
+    layer.bindPopup(`
+        <div style="font-size:12px;min-width:230px;line-height:1.45;">
+            <div style="font-weight:700;color:#991b1b;margin-bottom:4px;">P5 Iklim Dinamis &mdash; Kec. ${kecamatan}</div>
+            <table style="width:100%;font-size:12px;border-collapse:collapse;">
+                <tr><td style="padding-right:8px;"><strong>Periode</strong></td><td>${p.periode || "-"}</td></tr>
+                <tr><td style="padding-right:8px;"><strong>Suhu Permukaan</strong></td><td><strong>${lst}</strong></td></tr>
+                <tr><td style="padding-right:8px;"><strong>Suhu Udara (ERA5)</strong></td><td>${era}</td></tr>
+                <tr><td style="padding-right:8px;"><strong>Curah Hujan</strong></td><td>${hujan}</td></tr>
+            </table>
+        </div>
+    `);
+
+    if (typeof onSelectKecamatan === "function") {
+        layer.on("click", () => onSelectKecamatan(kecamatan));
+    }
+}

@@ -25,12 +25,17 @@ export function buatHtmlLegendaJenks(judul, breaks = [], palette = [], options =
 }
 
 export function buatHtmlLegendaIklimP5(info) {
+    const isHujan = info.variabel === "hujan";
+    const judul = isHujan ? "Curah Hujan" : "Suhu Permukaan";
+    const satuan = isHujan ? "mm/bln" : "&deg;C";
+    const dec = isHujan ? 1 : 2;
+
     if (!info.breaks || !info.breaks.length) {
         return `
-      <div style="margin-top:6px;font-weight:600;color:#334155;">P5 - Iklim Bulanan (&deg;C)</div>
+      <div style="margin-top:6px;font-weight:600;color:#334155;">P5 - ${judul} (${satuan})</div>
       <div class="legend-item">
         <span class="swatch" style="background:#cbd5e1;"></span>
-        <span>Data belum tersedia (${info.periode})</span>
+        <span>Data belum tersedia (${info.periode || "-"})</span>
       </div>
     `;
     }
@@ -38,7 +43,7 @@ export function buatHtmlLegendaIklimP5(info) {
     const items = [...info.breaks]
         .reverse()
         .map((b) => {
-            const label = `${b.bawah.toFixed(2)} &ndash; ${b.atas.toFixed(2)} &deg;C`;
+            const label = `${b.bawah.toFixed(dec)} &ndash; ${b.atas.toFixed(dec)} ${satuan}`;
             return `
         <div class="legend-item">
           <span class="swatch" style="background:${b.warna};border:1px solid #94a3b8;"></span>
@@ -50,7 +55,7 @@ export function buatHtmlLegendaIklimP5(info) {
 
     return `
     <div style="margin-top:6px;font-weight:600;color:#334155;">
-      P5 - Suhu ${info.periode} (Equal Interval, &deg;C)
+      P5 - ${judul} ${info.periode} (Equal Interval)
     </div>
     ${items}
   `;

@@ -1,6 +1,12 @@
-const cacheIklimP5 = {};
+export const WARNA_SUHU_5 = [
+    "#fef9c3",
+    "#fde047",
+    "#fb923c",
+    "#ea580c",
+    "#991b1b"
+];
 
-export const WARNA_SEQUENTIAL_5 = [
+export const WARNA_HUJAN_5 = [
     "#eff6ff",
     "#bfdbfe",
     "#60a5fa",
@@ -8,73 +14,49 @@ export const WARNA_SEQUENTIAL_5 = [
     "#1e3a8a"
 ];
 
-export function rentangBulan(yyyyMm) {
-    const [tahun, bulan] = yyyyMm.split("-").map(Number);
-    const startDate = `${tahun}-${String(bulan).padStart(2, "0")}-01`;
-    const hariTerakhir = new Date(tahun, bulan, 0).getDate();
-    const endDate = `${tahun}-${String(bulan).padStart(2, "0")}-${String(hariTerakhir).padStart(2, "0")}`;
-    return { startDate, endDate };
-}
-
-export async function ambilIklimTitik(lat, lng, startDate, endDate) {
-    const url =
-        `https://archive-api.open-meteo.com/v1/archive` +
-        `?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}` +
-        `&start_date=${startDate}&end_date=${endDate}` +
-        `&daily=temperature_2m_mean,precipitation_sum&timezone=Asia%2FJakarta`;
-
+export async function muatDatasetP5(url = "data/iklim_p5_2026.json") {
     const res = await fetch(url);
     if (!res.ok) {
-        throw new Error(`Gagal mengambil data iklim ERA5-Land (HTTP ${res.status})`);
+        throw new Error(`Gagal memuat dataset P5 ${url} (HTTP ${res.status})`);
     }
-    const json = await res.json();
-
-    const suhuArr = (json.daily?.temperature_2m_mean || []).filter((v) => v !== null);
-    const hujanArr = (json.daily?.precipitation_sum || []).filter((v) => v !== null);
-
-    const rataSuhu = suhuArr.length
-        ? suhuArr.reduce((a, b) => a + b, 0) / suhuArr.length
-        : null;
-    const totalHujan = hujanArr.length
-        ? hujanArr.reduce((a, b) => a + b, 0)
-        : null;
-
-    return { rataSuhu, totalHujan };
+    return res.json();
 }
 
-export async function ambilFiturP5(geojsonKecamatan, yyyyMm) {
-    if (cacheIklimP5[yyyyMm]) {
-        return cacheIklimP5[yyyyMm];
-    }
+export function bangunFiturP5(geojsonKecamatan, periode, dataset) {
+    const entri = (dataset?.periodes || []).find((p) => p.periode === periode);
+    const petaData = entri?.data || {};
 
-    const { startDate, endDate } = rentangBulan(yyyyMm);
-
-    const features = await Promise.all(
-        geojsonKecamatan.features.map(async (fitur) => {
-            const center = L.geoJSON(fitur).getBounds().getCenter();
-            const iklim = await ambilIklimTitik(center.lat, center.lng, startDate, endDate);
-
-            return {
-                ...fitur,
-                properties: {
-                    ...fitur.properties,
-                    periode: yyyyMm,
-                    satuan_suhu: "C",
-                    suhu_rata2_c: iklim.rataSuhu !== null ? Number(iklim.rataSuhu.toFixed(2)) : null,
-                    curah_hujan_mm: iklim.totalHujan !== null ? Number(iklim.totalHujan.toFixed(1)) : null
-                }
-            };
-        })
-    );
-
-    cacheIklimP5[yyyyMm] = features;
-    return features;
+    return (geojsonKecamatan?.features || []).map((fitur) => {
+        const nama = fitur.properties?.NAMOBJ || fitur.properties?.WADMKC || "";
+        const val = petaData[nama] || {};
+        return {
+            ...fitur,
+            properties: {
+                ...fitur.properties,
+                periode,
+                sumber_p5: entri?.sumber || dataset?.meta?.metode || "ERA5-Land + UHI Landsat 9",
+                suhu_permukaan_c: val.suhu_permukaan_c !== undefined ? Number(val.suhu_permukaan_c) : null,
+                suhu_udara_era5_c: val.suhu_udara_era5_c !== undefined ? Number(val.suhu_udara_era5_c) : null,
+                curah_hujan_mm: val.curah_hujan_mm !== undefined ? Number(val.curah_hujan_mm) : null
+            }
+        };
+    });
 }
 
-export function hitungEqualInterval5(fiturArr = []) {
+export function ambilFieldVariabelP5(variabel = "suhu") {
+    return variabel === "hujan" ? "curah_hujan_mm" : "suhu_permukaan_c";
+}
+
+export function ambilPaletVariabelP5(variabel = "suhu") {
+    return variabel === "hujan" ? WARNA_HUJAN_5 : WARNA_SUHU_5;
+}
+
+export function hitungEqualInterval5(fiturArr = [], variabel = "suhu") {
+    const field = ambilFieldVariabelP5(variabel);
+    const palet = ambilPaletVariabelP5(variabel);
     const nilaiValid = fiturArr
-        .map((f) => Number(f.properties?.suhu_rata2_c))
-        .filter((n) => !Number.isNaN(n));
+        .map((f) => Number(f.properties?.[field]))
+        .filter((n) => Number.isFinite(n));
 
     if (!nilaiValid.length) {
         return { min: null, max: null, breaks: [] };
@@ -87,11 +69,11 @@ export function hitungEqualInterval5(fiturArr = []) {
         return {
             min,
             max,
-            breaks: WARNA_SEQUENTIAL_5.map((_, idx) => ({
+            breaks: palet.map((warna, idx) => ({
                 index: idx,
                 bawah: min,
                 atas: max,
-                warna: WARNA_SEQUENTIAL_5[idx]
+                warna
             }))
         };
     }
@@ -105,24 +87,45 @@ export function hitungEqualInterval5(fiturArr = []) {
             index: i,
             bawah,
             atas,
-            warna: WARNA_SEQUENTIAL_5[i]
+            warna: palet[i]
         });
     }
 
     return { min, max, breaks };
 }
 
-export function warnaIklimEqualInterval(props = {}, breaks = []) {
-    const suhu = Number(props.suhu_rata2_c);
-    if (Number.isNaN(suhu)) return "#cbd5e1";
-    if (!breaks.length) return WARNA_SEQUENTIAL_5[2];
+export function warnaIklimEqualInterval(props = {}, breaks = [], variabel = "suhu") {
+    const field = ambilFieldVariabelP5(variabel);
+    const palet = ambilPaletVariabelP5(variabel);
+    const val = Number(props[field]);
+    if (!Number.isFinite(val)) return "#cbd5e1";
+    if (!breaks.length) return palet[2];
 
     for (let i = 0; i < breaks.length; i += 1) {
         const b = breaks[i];
         const isLast = i === breaks.length - 1;
-        if (suhu >= b.bawah && (isLast ? suhu <= b.atas : suhu < b.atas)) {
+        if (val >= b.bawah && (isLast ? val <= b.atas : val < b.atas)) {
             return b.warna;
         }
     }
-    return WARNA_SEQUENTIAL_5[breaks.length - 1];
+    return palet[breaks.length - 1];
+}
+
+export function ringkasanStatistikP5(fiturArr = [], variabel = "suhu") {
+    const field = ambilFieldVariabelP5(variabel);
+    const valid = fiturArr
+        .map((f) => ({
+            nama: f.properties?.NAMOBJ || f.properties?.WADMKC || "-",
+            nilai: Number(f.properties?.[field])
+        }))
+        .filter((x) => Number.isFinite(x.nilai));
+
+    if (!valid.length) return null;
+    const rata = valid.reduce((a, b) => a + b.nilai, 0) / valid.length;
+    const urut = [...valid].sort((a, b) => a.nilai - b.nilai);
+    return {
+        rata,
+        terendah: urut[0],
+        tertinggi: urut[urut.length - 1]
+    };
 }
