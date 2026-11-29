@@ -1,0 +1,11 @@
+{
+  "name": "webgis-rth-iklim-bdl",
+  "version": "1.0.0",
+  "description": "WebGIS Dinamis Pulau Panas Kota (LST) & Prioritas RTH 20 Kecamatan Kota Bandar Lampung (Kelompok IK-04)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "author": "M. Faris Adithya, Keisha Aurel Ratu Assyifa, Feny Adria Marshela (IK-04)",
+  "license": "MIT"
+}

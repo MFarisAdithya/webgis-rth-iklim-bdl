@@ -27,10 +27,17 @@ import {
     ambilFieldVariabelP5,
     bangunFiturP5,
     hitungEqualInterval5,
-    muatDatasetP5,
     ringkasanStatistikP5,
     warnaIklimEqualInterval
 } from "./climateP5.js";
+import {
+    ambilDatasetIklim,
+    ambilGeoJSON,
+    deteksiBackendAktif,
+    hapusPeriodeDemo,
+    simpanPeriodeIklim,
+    simpanTitikRTH
+} from "./apiClient.js";
 import {
     BLOK_LEGENDA,
     buatHtmlLegendaIklimP5,
@@ -70,8 +77,10 @@ const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(map);
 
 let datasetP5 = null;
+let backendAktif = false;
 let kecamatanAktifGrafik = null;
 let timerPlay = null;
+let modePilihKoordinat = false;
 let statusIklimP5 = {
     periode: "2026-07",
     variabel: "suhu",
@@ -148,11 +157,14 @@ function renderGrafikTrenP5(dataset, variabel, kecamatanFokus) {
 
 (async function initWebGIS() {
     try {
-        const resKec = await fetch("data/batas_kecamatan_20.geojson");
-        if (!resKec.ok) {
-            throw new Error(`Gagal memuat data/batas_kecamatan_20.geojson (HTTP ${resKec.status})`);
+        backendAktif = await deteksiBackendAktif();
+        const statusPill = document.getElementById("api-status-pill");
+        if (statusPill) {
+            statusPill.textContent = backendAktif ? "API Backend: Aktif" : "Mode Statis (GitHub Pages)";
+            statusPill.classList.add(backendAktif ? "online" : "offline");
         }
-        const rawKecamatan = await resKec.json();
+
+        const rawKecamatan = await ambilGeoJSON("batas_kecamatan_20", backendAktif);
 
         const batasKec = L.geoJSON(rawKecamatan, {
             pane: "paneBatas",
@@ -189,11 +201,7 @@ function renderGrafikTrenP5(dataset, variabel, kecamatanFokus) {
             })
         });
 
-        const resPrioritas = await fetch("data/p2_p4_prioritas_rth.geojson");
-        if (!resPrioritas.ok) {
-            throw new Error(`Gagal memuat data/p2_p4_prioritas_rth.geojson (HTTP ${resPrioritas.status})`);
-        }
-        const dataPrioritas = await resPrioritas.json();
+        const dataPrioritas = await ambilGeoJSON("p2_p4_prioritas_rth", backendAktif);
         catatNilaiUnik(dataPrioritas, "P4 Prioritas RTH", FIELD_PRIORITAS);
 
         const featsP = dataPrioritas.features || [];
@@ -228,9 +236,7 @@ function renderGrafikTrenP5(dataset, variabel, kecamatanFokus) {
             style: (feature) => ({ color: "#64748b", weight: 0.9, fillColor: warnaKoropletJenks(feature.properties?.skor_rth, breaksPrioritas, PALET_PRIORITAS_5), fillOpacity: 0.78 })
         });
 
-        const resTutupan = await fetch("data/p1_tutupan_lahan.geojson");
-        if (!resTutupan.ok) throw new Error(`Gagal memuat data/p1_tutupan_lahan.geojson (HTTP ${resTutupan.status})`);
-        const dataTutupan = await resTutupan.json();
+        const dataTutupan = await ambilGeoJSON("p1_tutupan_lahan", backendAktif);
         catatNilaiUnik(dataTutupan, "P1 Tutupan Lahan", FIELD_TUTUPAN);
 
         const p1Tutupan = L.geoJSON(dataTutupan, {
@@ -239,9 +245,7 @@ function renderGrafikTrenP5(dataset, variabel, kecamatanFokus) {
             style: (feature) => ({ stroke: true, color: "rgba(0,0,0,0.15)", weight: 0.4, fillColor: warnaTutupanLahan(feature.properties || {}), fillOpacity: 0.75 })
         });
 
-        const resJalan = await fetch("data/p6_jalan_pendukung.geojson");
-        if (!resJalan.ok) throw new Error(`Gagal memuat data/p6_jalan_pendukung.geojson (HTTP ${resJalan.status})`);
-        const dataJalan = await resJalan.json();
+        const dataJalan = await ambilGeoJSON("p6_jalan_pendukung", backendAktif);
         catatNilaiUnik(dataJalan, "P6 Jalan Pendukung", FIELD_JALAN);
 
         const p6Jalan = L.geoJSON(dataJalan, {
@@ -250,7 +254,8 @@ function renderGrafikTrenP5(dataset, variabel, kecamatanFokus) {
             style: (feature) => ({ pane: "paneJalan", ...gayaJalanPendukung(feature.properties || {}) })
         });
 
-        const p6TitikRTH = await muatGeoJSON("data/p6_titik_rth.geojson", {
+        const dataTitikRTH = await ambilGeoJSON("p6_titik_rth", backendAktif);
+        const p6TitikRTH = L.geoJSON(dataTitikRTH, {
             pane: "paneTitik",
             onEachFeature: pasangPopupTitikRTH,
             pointToLayer: (feature, latlng) => L.circleMarker(latlng, { pane: "paneTitik", radius: 6, fillColor: "#15803d", color: "#ffffff", weight: 1.5, opacity: 1, fillOpacity: 0.95 })
@@ -270,7 +275,7 @@ function renderGrafikTrenP5(dataset, variabel, kecamatanFokus) {
         };
 
         const legendaCtrl = pasangLegendaDinamis(map, overlays);
-        datasetP5 = await muatDatasetP5();
+        datasetP5 = await ambilDatasetIklim(backendAktif);
 
         function perbaruiSliderUI() {
             const slider = document.getElementById("p5-slider");
@@ -358,6 +363,158 @@ function renderGrafikTrenP5(dataset, variabel, kecamatanFokus) {
                 const nextIdx = (curIdx + 1) % periodes.length;
                 terapkanPeriodeP5(periodes[nextIdx].periode, statusIklimP5.variabel);
             }, 900);
+        });
+
+        // === WEB INPUT: MODAL PERIODE BARU (DEMO UAS) & TAMBAH TITIK RTH ===
+        const daftarKecamatan = (rawKecamatan.features || [])
+            .map((f) => f.properties?.NAMOBJ || f.properties?.WADMKC)
+            .filter(Boolean)
+            .sort();
+
+        const selKecRth = document.getElementById("rth-kec");
+        if (selKecRth) {
+            selKecRth.innerHTML = daftarKecamatan.map((k) => `<option value="${k}">${k}</option>`).join("");
+        }
+
+        function bukaModal(id) {
+            document.getElementById(id)?.classList.remove("hidden");
+        }
+        function tutupModal(id) {
+            document.getElementById(id)?.classList.add("hidden");
+        }
+
+        document.querySelectorAll("[data-close]").forEach((btn) => {
+            btn.addEventListener("click", () => tutupModal(btn.getAttribute("data-close")));
+        });
+
+        function isiTabelInputPeriode(prefillNov = false) {
+            const tbody = document.getElementById("tbody-periode-baru");
+            if (!tbody) return;
+            const refData = datasetP5.periodes[datasetP5.periodes.length - 1]?.data || {};
+            tbody.innerHTML = daftarKecamatan.map((kec, i) => {
+                const ref = refData[kec] || { suhu_permukaan_c: 33.5, curah_hujan_mm: 210 };
+                const suhu = prefillNov ? (Number(ref.suhu_permukaan_c) + 0.65).toFixed(2) : Number(ref.suhu_permukaan_c).toFixed(2);
+                const hujan = prefillNov ? (Number(ref.curah_hujan_mm) + 45).toFixed(1) : Number(ref.curah_hujan_mm).toFixed(1);
+                return `
+                    <tr data-kec="${kec}">
+                        <td>${i + 1}</td>
+                        <td><strong>${kec}</strong></td>
+                        <td><input type="number" step="0.01" class="inp-suhu" value="${suhu}" /></td>
+                        <td><input type="number" step="0.1" class="inp-hujan" value="${hujan}" /></td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("btn-open-periode")?.addEventListener("click", () => {
+            document.getElementById("periode-form-msg").textContent = "";
+            isiTabelInputPeriode(false);
+            bukaModal("modal-periode");
+        });
+
+        document.getElementById("btn-fill-nov")?.addEventListener("click", () => {
+            document.getElementById("input-periode-baru").value = "2026-11";
+            isiTabelInputPeriode(true);
+            const msg = document.getElementById("periode-form-msg");
+            msg.style.color = "#059669";
+            msg.textContent = "Contoh data November 2026 diisikan (+0,65°C & +45 mm). Silakan edit jika perlu lalu Simpan.";
+        });
+
+        document.getElementById("btn-save-periode")?.addEventListener("click", async () => {
+            const msg = document.getElementById("periode-form-msg");
+            const periode = document.getElementById("input-periode-baru")?.value?.trim();
+            if (!/^\d{4}-\d{2}$/.test(periode || "")) {
+                msg.style.color = "#dc2626";
+                msg.textContent = "Format periode harus YYYY-MM.";
+                return;
+            }
+            const items = Array.from(document.querySelectorAll("#tbody-periode-baru tr")).map((tr) => ({
+                kecamatan: tr.getAttribute("data-kec"),
+                suhu_permukaan_c: Number(tr.querySelector(".inp-suhu").value),
+                curah_hujan_mm: Number(tr.querySelector(".inp-hujan").value)
+            }));
+            try {
+                msg.style.color = "#475569";
+                msg.textContent = "Menyimpan ke database...";
+                datasetP5 = await simpanPeriodeIklim({ periode, items }, backendAktif);
+                if (!map.hasLayer(p5Iklim)) {
+                    p5Iklim.addTo(map);
+                    legendaCtrl.sinkronLayerAktif();
+                }
+                terapkanPeriodeP5(periode, statusIklimP5.variabel);
+                tutupModal("modal-periode");
+            } catch (err) {
+                msg.style.color = "#dc2626";
+                msg.textContent = err.message;
+            }
+        });
+
+        document.getElementById("btn-reset-demo")?.addEventListener("click", async () => {
+            const msg = document.getElementById("periode-form-msg");
+            const periode = document.getElementById("input-periode-baru")?.value?.trim();
+            try {
+                datasetP5 = await hapusPeriodeDemo(periode, backendAktif);
+                const lastP = datasetP5.periodes[datasetP5.periodes.length - 1]?.periode || "2026-10";
+                terapkanPeriodeP5(lastP, statusIklimP5.variabel);
+                msg.style.color = "#059669";
+                msg.textContent = `Periode demo ${periode} dihapus.`;
+            } catch (err) {
+                msg.style.color = "#dc2626";
+                msg.textContent = err.message;
+            }
+        });
+
+        document.getElementById("btn-open-rth")?.addEventListener("click", () => {
+            document.getElementById("rth-form-msg").textContent = "";
+            bukaModal("modal-rth");
+        });
+
+        document.getElementById("btn-pick-map")?.addEventListener("click", () => {
+            tutupModal("modal-rth");
+            modePilihKoordinat = true;
+            document.getElementById("rth-pick-banner")?.classList.remove("hidden");
+            map.getContainer().style.cursor = "crosshair";
+        });
+
+        document.getElementById("btn-cancel-pick")?.addEventListener("click", () => {
+            modePilihKoordinat = false;
+            document.getElementById("rth-pick-banner")?.classList.add("hidden");
+            map.getContainer().style.cursor = "";
+            bukaModal("modal-rth");
+        });
+
+        map.on("click", (ev) => {
+            if (!modePilihKoordinat) return;
+            modePilihKoordinat = false;
+            document.getElementById("rth-pick-banner")?.classList.add("hidden");
+            map.getContainer().style.cursor = "";
+            document.getElementById("rth-lat").value = ev.latlng.lat.toFixed(5);
+            document.getElementById("rth-lng").value = ev.latlng.lng.toFixed(5);
+            bukaModal("modal-rth");
+        });
+
+        document.getElementById("btn-save-rth")?.addEventListener("click", async () => {
+            const msg = document.getElementById("rth-form-msg");
+            const payload = {
+                nama_rth: document.getElementById("rth-nama").value.trim(),
+                jenis_rth: document.getElementById("rth-jenis").value,
+                kecamatan: document.getElementById("rth-kec").value,
+                estimasi_luas_ha: Number(document.getElementById("rth-luas").value),
+                lat: Number(document.getElementById("rth-lat").value),
+                lng: Number(document.getElementById("rth-lng").value)
+            };
+            try {
+                const newFeat = await simpanTitikRTH(payload, backendAktif);
+                p6TitikRTH.addData(newFeat);
+                if (!map.hasLayer(p6TitikRTH)) {
+                    p6TitikRTH.addTo(map);
+                    legendaCtrl.sinkronLayerAktif();
+                }
+                tutupModal("modal-rth");
+            } catch (err) {
+                msg.style.color = "#dc2626";
+                msg.textContent = err.message;
+            }
         });
     } catch (err) {
         console.error(err);

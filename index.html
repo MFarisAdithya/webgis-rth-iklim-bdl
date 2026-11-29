@@ -20,6 +20,9 @@
             <p>Kelompok IK-04 &bull; Unit Analisis: 20 Kecamatan (P1&ndash;P6)</p>
         </div>
         <div class="topbar-meta">
+            <button id="btn-open-periode" class="btn-top btn-top-accent" type="button">+ Input Periode Baru (Demo UAS)</button>
+            <button id="btn-open-rth" class="btn-top" type="button">+ Tambah Titik RTH</button>
+            <span id="api-status-pill" class="meta-pill">Memeriksa API...</span>
             <span class="meta-pill">EPSG:4326</span>
         </div>
     </header>
@@ -69,7 +72,113 @@
                 <svg id="p5-chart" viewBox="0 0 300 108" preserveAspectRatio="none"></svg>
             </div>
         </aside>
+
+        <!-- Banner mode klik peta untuk tambah RTH -->
+        <div id="rth-pick-banner" class="pick-banner hidden">
+            <span>Klik lokasi di peta untuk mengisi koordinat titik RTH baru</span>
+            <button id="btn-cancel-pick" type="button">Batal</button>
+        </div>
     </main>
+
+    <!-- Modal Input Periode Baru (Demo UAS) -->
+    <div id="modal-periode" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card modal-lg">
+            <div class="modal-head">
+                <div>
+                    <h3>Input Data Iklim Periode Baru (Demo UAS)</h3>
+                    <p>Tambahkan periode bulanan baru ke database agar peta koroplet, slider waktu, dan grafik tren langsung berubah.</p>
+                </div>
+                <button class="modal-close" data-close="modal-periode" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row-inline">
+                    <label>
+                        <span>Periode (YYYY-MM)</span>
+                        <input id="input-periode-baru" type="month" value="2026-11" />
+                    </label>
+                    <button id="btn-fill-nov" class="btn-secondary" type="button">Isi Cepat Contoh Nov 2026</button>
+                    <button id="btn-reset-demo" class="btn-danger-outline" type="button">Hapus Periode Demo</button>
+                </div>
+                <div class="table-scroll">
+                    <table class="input-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kecamatan</th>
+                                <th>Suhu Permukaan (&deg;C)</th>
+                                <th>Curah Hujan (mm)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-periode-baru"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <span id="periode-form-msg" class="form-msg"></span>
+                <div class="modal-actions">
+                    <button class="btn-secondary" data-close="modal-periode" type="button">Tutup</button>
+                    <button id="btn-save-periode" class="btn-primary" type="button">Simpan &amp; Perbarui Peta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Titik RTH -->
+    <div id="modal-rth" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <h3>Tambah Titik RTH Eksisting (Web Input)</h3>
+                    <p>Data baru disimpan ke layer P6 dan langsung tampil pada peta.</p>
+                </div>
+                <button class="modal-close" data-close="modal-rth" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <label>
+                        <span>Nama Taman / RTH</span>
+                        <input id="rth-nama" type="text" placeholder="Contoh: Taman RTH Sukarame Indah" />
+                    </label>
+                    <label>
+                        <span>Jenis RTH</span>
+                        <select id="rth-jenis">
+                            <option value="Taman Kota">Taman Kota</option>
+                            <option value="Hutan Kota">Hutan Kota</option>
+                            <option value="Lapangan Publik">Lapangan Publik</option>
+                            <option value="RTH Pendidikan / Kampus">RTH Pendidikan / Kampus</option>
+                            <option value="Taman Wisata Alam">Taman Wisata Alam</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Kecamatan</span>
+                        <select id="rth-kec"></select>
+                    </label>
+                    <label>
+                        <span>Estimasi Luas (Ha)</span>
+                        <input id="rth-luas" type="number" step="0.05" min="0.05" value="0.75" />
+                    </label>
+                    <label>
+                        <span>Latitude</span>
+                        <input id="rth-lat" type="number" step="0.00001" placeholder="-5.42000" />
+                    </label>
+                    <label>
+                        <span>Longitude</span>
+                        <input id="rth-lng" type="number" step="0.00001" placeholder="105.26000" />
+                    </label>
+                </div>
+                <button id="btn-pick-map" class="btn-secondary" type="button" style="margin-top:10px;width:100%;">
+                    Pilih Koordinat dengan Klik Peta
+                </button>
+            </div>
+            <div class="modal-foot">
+                <span id="rth-form-msg" class="form-msg"></span>
+                <div class="modal-actions">
+                    <button class="btn-secondary" data-close="modal-rth" type="button">Batal</button>
+                    <button id="btn-save-rth" class="btn-primary" type="button">Simpan Titik RTH</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script type="module" src="js/main.js"></script>
