@@ -1,0 +1,133 @@
+export function buatHtmlLegendaIklimP5(info) {
+    if (!info.breaks || !info.breaks.length) {
+        return `
+      <div style="margin-top:6px;font-weight:600;color:#334155;">P5 - Iklim Bulanan (&deg;C)</div>
+      <div class="legend-item">
+        <span class="swatch" style="background:#cbd5e1;"></span>
+        <span>Data belum tersedia (${info.periode})</span>
+      </div>
+    `;
+    }
+
+    const items = [...info.breaks]
+        .reverse()
+        .map((b) => {
+            const label = `${b.bawah.toFixed(2)} &ndash; ${b.atas.toFixed(2)} &deg;C`;
+            return `
+        <div class="legend-item">
+          <span class="swatch" style="background:${b.warna};border:1px solid #94a3b8;"></span>
+          <span>${label}</span>
+        </div>
+      `;
+        })
+        .join("");
+
+    return `
+    <div style="margin-top:6px;font-weight:600;color:#334155;">
+      P5 - Suhu ${info.periode} (Equal Interval, &deg;C)
+    </div>
+    ${items}
+  `;
+}
+
+export const BLOK_LEGENDA = {
+    "Batas 20 Kecamatan": `
+    <div style="margin-top:6px;font-weight:600;color:#334155;">Batas Administrasi</div>
+    <div class="legend-item">
+      <span class="swatch swatch-line" style="background:#334155;height:3px;"></span>
+      <span>Batas 20 Kecamatan</span>
+    </div>
+  `,
+    "Tipologi Kecamatan": `
+    <div style="margin-top:6px;font-weight:600;color:#334155;">Tipologi Kecamatan</div>
+    <div class="legend-item"><span class="swatch" style="background:#e31a1c;"></span><span>T2 - Perkotaan Padat</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#ff7f00;"></span><span>T3 - Perkotaan Berkembang</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#a855f7;"></span><span>T4 - Peri-Urban</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#33a02c;"></span><span>T5 - Perbukitan &amp; Vegetasi</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#1f78b4;"></span><span>T6 - Pesisir &amp; Industri</span></div>
+  `,
+    "P1 - Tutupan Lahan": `
+    <div style="margin-top:6px;font-weight:600;color:#334155;">P1 - Tutupan Lahan</div>
+    <div class="legend-item"><span class="swatch" style="background:#14532d;"></span><span>Hutan</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#15803d;"></span><span>Vegetasi / Belukar</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#84cc16;"></span><span>Padang Rumput</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#0d9488;"></span><span>Rawa</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#eab308;"></span><span>Lahan Pertanian / Sawah</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#d97706;"></span><span>Lahan Terbuka</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#dc2626;"></span><span>Lahan Terbangun / Permukiman</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#0284c7;"></span><span>Tubuh Air</span></div>
+  `,
+    "P2–P4 - Prioritas RTH": `
+    <div style="margin-top:6px;font-weight:600;color:#334155;">P2–P4 - Prioritas RTH</div>
+    <div class="legend-item"><span class="swatch" style="background:#7f1d1d;"></span><span>Sangat Tinggi (&ge; 0.80)</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#dc2626;"></span><span>Tinggi (0.60 &ndash; 0.79)</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#f87171;"></span><span>Sedang (0.40 &ndash; 0.59)</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#fecaca;"></span><span>Rendah (0.20 &ndash; 0.39)</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#fff5f5;border:1px solid #cbd5e1;"></span><span>Sangat Rendah (&lt; 0.20)</span></div>
+  `,
+    "P5 - Iklim Dinamis (ERA5-Land)": buatHtmlLegendaIklimP5({ periode: "2026-09", breaks: [] }),
+    "P6 - Jaringan Jalan Pendukung": `
+    <div style="margin-top:6px;font-weight:600;color:#334155;">P6 - Jaringan Jalan Pendukung</div>
+    <div class="legend-item"><span class="swatch swatch-line" style="background:#7f1d1d;height:5px;"></span><span>Jalan Utama / Koridor Strategis</span></div>
+    <div class="legend-item"><span class="swatch swatch-line" style="background:#ea580c;height:4px;"></span><span>Jalan Arteri (Primer)</span></div>
+    <div class="legend-item"><span class="swatch swatch-line" style="background:#eab308;height:3px;"></span><span>Jalan Kolektor (Sekunder)</span></div>
+    <div class="legend-item"><span class="swatch swatch-line" style="background:#fde047;height:2.5px;border:1px solid #cbd5e1;"></span><span>Jalan Penghubung (Tersier)</span></div>
+    <div class="legend-item"><span class="swatch swatch-line" style="background:#64748b;height:2px;"></span><span>Jalan Lokal / Penghubung Kecil</span></div>
+    <div class="legend-item"><span class="swatch swatch-line" style="background:#cbd5e1;height:1.5px;"></span><span>Jalan Lingkungan / Permukiman</span></div>
+  `,
+    "P6 - Titik RTH Eksisting": `
+    <div style="margin-top:6px;font-weight:600;color:#334155;">P6 - Titik RTH Eksisting</div>
+    <div class="legend-item"><span class="swatch swatch-circle" style="background:#14532d;"></span><span>Titik RTH Eksisting</span></div>
+  `
+};
+
+export function pasangLegendaDinamis(map, overlays) {
+    const layerAktif = new Set();
+    const legend = L.control({ position: "bottomleft" });
+    const legendContainer = L.DomUtil.create("div", "legend-box");
+    legendContainer.style.maxHeight = "52vh";
+    legendContainer.style.overflowY = "auto";
+    L.DomEvent.disableClickPropagation(legendContainer);
+    L.DomEvent.disableScrollPropagation(legendContainer);
+
+    function renderLegenda() {
+        const urutan = Object.keys(overlays);
+        const isi = urutan
+            .filter((nama) => layerAktif.has(nama) && BLOK_LEGENDA[nama])
+            .map((nama) => BLOK_LEGENDA[nama])
+            .join("");
+
+        legendContainer.innerHTML = `
+      <strong>Keterangan Layer</strong>
+      ${isi || `<div style="margin-top:6px;color:#64748b;">Belum ada layer aktif. Centang layer di kanan atas.</div>`}
+    `;
+    }
+
+    legend.onAdd = function () {
+        renderLegenda();
+        return legendContainer;
+    };
+    legend.addTo(map);
+
+    map.on("overlayadd", (e) => {
+        layerAktif.add(e.name);
+        renderLegenda();
+    });
+
+    map.on("overlayremove", (e) => {
+        layerAktif.delete(e.name);
+        renderLegenda();
+    });
+
+    return {
+        sinkronLayerAktif() {
+            Object.entries(overlays).forEach(([nama, lyr]) => {
+                if (map.hasLayer(lyr)) {
+                    layerAktif.add(nama);
+                }
+            });
+            renderLegenda();
+        },
+        renderLegenda
+    };
+}
