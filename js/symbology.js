@@ -18,20 +18,14 @@ export function catatNilaiUnik(geojson, namaLayer, kandidatField) {
 }
 
 export function getColorTipologi(tipologi) {
-    switch (tipologi) {
-        case "T2 - Perkotaan Padat":
-            return "#e31a1c";
-        case "T3 - Perkotaan Berkembang":
-            return "#ff7f00";
-        case "T4 - Peri-Urban":
-            return "#a855f7";
-        case "T5 - Perbukitan dan Vegetasi":
-            return "#33a02c";
-        case "T6 - Pesisir dan Industri":
-            return "#1f78b4";
-        default:
-            return "#cccccc";
-    }
+    const t = String(tipologi || "").trim().toUpperCase();
+    if (t.startsWith("T1")) return "#b91c1c";
+    if (t.startsWith("T2")) return "#f97316";
+    if (t.startsWith("T3")) return "#eab308";
+    if (t.startsWith("T4")) return "#9333ea";
+    if (t.startsWith("T5")) return "#16a34a";
+    if (t.startsWith("T6")) return "#0284c7";
+    return "#cccccc";
 }
 
 export const FIELD_TUTUPAN = ["tl", "TL", "Kelas", "kelas", "Tutupan", "tutupan", "keterangan", "REMARK", "nama_kelas"];

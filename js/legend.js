@@ -40,11 +40,12 @@ export const BLOK_LEGENDA = {
   `,
     "Tipologi Kecamatan": `
     <div style="margin-top:6px;font-weight:600;color:#334155;">Tipologi Kecamatan</div>
-    <div class="legend-item"><span class="swatch" style="background:#e31a1c;"></span><span>T2 - Perkotaan Padat</span></div>
-    <div class="legend-item"><span class="swatch" style="background:#ff7f00;"></span><span>T3 - Perkotaan Berkembang</span></div>
-    <div class="legend-item"><span class="swatch" style="background:#a855f7;"></span><span>T4 - Peri-Urban</span></div>
-    <div class="legend-item"><span class="swatch" style="background:#33a02c;"></span><span>T5 - Perbukitan &amp; Vegetasi</span></div>
-    <div class="legend-item"><span class="swatch" style="background:#1f78b4;"></span><span>T6 - Pesisir &amp; Industri</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#b91c1c;"></span><span>T1 - Pusat Perkotaan</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#f97316;"></span><span>T2 - Perkotaan Padat</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#eab308;"></span><span>T3 - Perkotaan Berkembang</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#9333ea;"></span><span>T4 - Peri-Urban</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#16a34a;"></span><span>T5 - Perbukitan &amp; Vegetasi</span></div>
+    <div class="legend-item"><span class="swatch" style="background:#0284c7;"></span><span>T6 - Pesisir &amp; Industri</span></div>
   `,
     "P1 - Tutupan Lahan": `
     <div style="margin-top:6px;font-weight:600;color:#334155;">P1 - Tutupan Lahan</div>
