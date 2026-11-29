@@ -33,7 +33,7 @@ import {
     pasangLegendaDinamis
 } from "./legend.js";
 
-const map = L.map("map").setView([-5.429, 105.262], 12);
+const map = L.map("map", { preferCanvas: true }).setView([-5.429, 105.262], 12);
 
 map.createPane("paneTutupan");
 map.getPane("paneTutupan").style.zIndex = 410;
