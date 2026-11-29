@@ -5,12 +5,19 @@ import {
     FIELD_TUTUPAN,
     gayaJalanPendukung,
     getColorTipologi,
-    warnaPrioritas,
+    hitungJenks5,
+    LABEL_PRIORITAS_5,
+    PALET_KEPADATAN_5,
+    PALET_NDBI_5,
+    PALET_NDVI_5,
+    PALET_PRIORITAS_5,
+    warnaKoropletJenks,
     warnaTutupanLahan
 } from "./symbology.js";
 import {
     pasangPopup,
     pasangPopupJalan,
+    pasangPopupP3,
     pasangPopupPrioritasRTH,
     pasangPopupTipologi
 } from "./popups.js";
@@ -22,6 +29,7 @@ import {
 import {
     BLOK_LEGENDA,
     buatHtmlLegendaIklimP5,
+    buatHtmlLegendaJenks,
     pasangLegendaDinamis
 } from "./legend.js";
 
@@ -29,6 +37,9 @@ const map = L.map("map").setView([-5.429, 105.262], 12);
 
 map.createPane("paneTutupan");
 map.getPane("paneTutupan").style.zIndex = 410;
+
+map.createPane("paneP3");
+map.getPane("paneP3").style.zIndex = 415;
 
 map.createPane("panePrioritas");
 map.getPane("panePrioritas").style.zIndex = 420;
@@ -113,15 +124,79 @@ async function muatGeoJSON(path, options = {}) {
             throw new Error(`Gagal memuat data/p2_p4_prioritas_rth.geojson (HTTP ${resPrioritas.status})`);
         }
         const dataPrioritas = await resPrioritas.json();
-        catatNilaiUnik(dataPrioritas, "P2-P4 Prioritas RTH", FIELD_PRIORITAS);
+        catatNilaiUnik(dataPrioritas, "P4 Prioritas RTH", FIELD_PRIORITAS);
 
-        const p2p4Prioritas = L.geoJSON(dataPrioritas, {
+        const featsP = dataPrioritas.features || [];
+        const breaksNdvi = hitungJenks5(featsP.map((f) => f.properties?.ndvi_mean));
+        const breaksNdbi = hitungJenks5(featsP.map((f) => f.properties?.ndbi_mean));
+        const breaksPadat = hitungJenks5(featsP.map((f) => f.properties?.kepadatan_km2));
+        const breaksPrioritas = hitungJenks5(featsP.map((f) => f.properties?.skor_rth));
+
+        BLOK_LEGENDA["P3a - Indeks Vegetasi (NDVI)"] = buatHtmlLegendaJenks(
+            "P3a - Indeks Vegetasi (NDVI, Jenks)",
+            breaksNdvi,
+            PALET_NDVI_5,
+            { decimals: 3 }
+        );
+        BLOK_LEGENDA["P3b - Lahan Terbangun (NDBI)"] = buatHtmlLegendaJenks(
+            "P3b - Lahan Terbangun (NDBI, Jenks)",
+            breaksNdbi,
+            PALET_NDBI_5,
+            { decimals: 3 }
+        );
+        BLOK_LEGENDA["P3c - Kepadatan Penduduk"] = buatHtmlLegendaJenks(
+            "P3c - Kepadatan Penduduk (Jenks)",
+            breaksPadat,
+            PALET_KEPADATAN_5,
+            { decimals: 0, suffix: " jiwa/km&sup2;" }
+        );
+        BLOK_LEGENDA["P4 - Prioritas Pengembangan RTH"] = buatHtmlLegendaJenks(
+            "P4 - Prioritas RTH (Natural Breaks / Jenks)",
+            breaksPrioritas,
+            PALET_PRIORITAS_5,
+            { decimals: 3, labels: LABEL_PRIORITAS_5 }
+        );
+
+        const p3Ndvi = L.geoJSON(dataPrioritas, {
+            pane: "paneP3",
+            onEachFeature: (f, l) => pasangPopupP3(f, l, "NDVI"),
+            style: (feature) => ({
+                color: "#475569",
+                weight: 0.9,
+                fillColor: warnaKoropletJenks(feature.properties?.ndvi_mean, breaksNdvi, PALET_NDVI_5),
+                fillOpacity: 0.78
+            })
+        });
+
+        const p3Ndbi = L.geoJSON(dataPrioritas, {
+            pane: "paneP3",
+            onEachFeature: (f, l) => pasangPopupP3(f, l, "NDBI"),
+            style: (feature) => ({
+                color: "#475569",
+                weight: 0.9,
+                fillColor: warnaKoropletJenks(feature.properties?.ndbi_mean, breaksNdbi, PALET_NDBI_5),
+                fillOpacity: 0.78
+            })
+        });
+
+        const p3Kepadatan = L.geoJSON(dataPrioritas, {
+            pane: "paneP3",
+            onEachFeature: (f, l) => pasangPopupP3(f, l, "Kepadatan Penduduk"),
+            style: (feature) => ({
+                color: "#475569",
+                weight: 0.9,
+                fillColor: warnaKoropletJenks(feature.properties?.kepadatan_km2, breaksPadat, PALET_KEPADATAN_5),
+                fillOpacity: 0.78
+            })
+        });
+
+        const p4Prioritas = L.geoJSON(dataPrioritas, {
             pane: "panePrioritas",
-            onEachFeature: pasangPopupPrioritasRTH,
+            onEachFeature: (f, l) => pasangPopupPrioritasRTH(f, l, breaksPrioritas),
             style: (feature) => ({
                 color: "#64748b",
                 weight: 0.9,
-                fillColor: warnaPrioritas(feature.properties || {}),
+                fillColor: warnaKoropletJenks(feature.properties?.skor_rth, breaksPrioritas, PALET_PRIORITAS_5),
                 fillOpacity: 0.78
             })
         });
@@ -177,9 +252,12 @@ async function muatGeoJSON(path, options = {}) {
 
         const overlays = {
             "Batas 20 Kecamatan": batasKec,
-            "Tipologi Kecamatan": layerTipologi,
             "P1 - Tutupan Lahan": p1Tutupan,
-            "P2–P4 - Prioritas RTH": p2p4Prioritas,
+            "P2 - Tipologi Kecamatan": layerTipologi,
+            "P3a - Indeks Vegetasi (NDVI)": p3Ndvi,
+            "P3b - Lahan Terbangun (NDBI)": p3Ndbi,
+            "P3c - Kepadatan Penduduk": p3Kepadatan,
+            "P4 - Prioritas Pengembangan RTH": p4Prioritas,
             "P5 - Iklim Dinamis (ERA5-Land)": p5Iklim,
             "P6 - Jaringan Jalan Pendukung": p6Jalan,
             "P6 - Titik RTH Eksisting": p6TitikRTH
@@ -201,7 +279,7 @@ async function muatGeoJSON(path, options = {}) {
             legendaCtrl.renderLegenda();
         }
 
-        [batasKec, p6Jalan, p6TitikRTH].forEach((lyr) => lyr.addTo(map));
+        [batasKec, p4Prioritas, p6TitikRTH].forEach((lyr) => lyr.addTo(map));
         legendaCtrl.sinkronLayerAktif();
 
         const bulanAwal = "2026-09";

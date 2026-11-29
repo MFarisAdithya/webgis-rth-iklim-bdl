@@ -73,6 +73,115 @@ export function warnaPrioritas(props = {}) {
     return "#fff5f5";
 }
 
+export const PALET_NDVI_5 = ["#f7fcf5", "#c7e9c0", "#74c476", "#238b45", "#00441b"];
+export const PALET_NDBI_5 = ["#fff7ed", "#fed7aa", "#fb923c", "#ea580c", "#9a3412"];
+export const PALET_KEPADATAN_5 = ["#f5f3ff", "#ddd6fe", "#a78bfa", "#7c3aed", "#4c1d95"];
+export const PALET_PRIORITAS_5 = ["#fff5f5", "#fecaca", "#f87171", "#dc2626", "#7f1d1d"];
+
+export const LABEL_PRIORITAS_5 = [
+    "Sangat Rendah",
+    "Rendah",
+    "Sedang",
+    "Tinggi",
+    "Sangat Tinggi"
+];
+
+/**
+ * Menghitung Natural Breaks (Fisher-Jenks) dengan jumlah kelas k (default 5).
+ */
+export function hitungJenks5(values = [], numClasses = 5) {
+    const data = values
+        .map((v) => Number(v))
+        .filter((v) => Number.isFinite(v))
+        .sort((a, b) => a - b);
+
+    if (!data.length) return [];
+    const n = data.length;
+    const k = Math.min(numClasses, n);
+
+    const lowerClassLimits = Array.from({ length: n + 1 }, () => Array(k + 1).fill(0));
+    const varianceCombinations = Array.from({ length: n + 1 }, () => Array(k + 1).fill(Infinity));
+
+    for (let i = 1; i <= k; i += 1) {
+        lowerClassLimits[1][i] = 1;
+        varianceCombinations[1][i] = 0;
+    }
+
+    for (let l = 2; l <= n; l += 1) {
+        let sum = 0;
+        let sumSq = 0;
+        let w = 0;
+
+        for (let m = 1; m <= l; m += 1) {
+            const lowerIdx = l - m + 1;
+            const val = data[lowerIdx - 1];
+            w += 1;
+            sum += val;
+            sumSq += val * val;
+            const variance = sumSq - (sum * sum) / w;
+            const i4 = lowerIdx - 1;
+
+            if (i4 !== 0) {
+                for (let j = 2; j <= k; j += 1) {
+                    if (varianceCombinations[l][j] >= variance + varianceCombinations[i4][j - 1]) {
+                        lowerClassLimits[l][j] = lowerIdx;
+                        varianceCombinations[l][j] = variance + varianceCombinations[i4][j - 1];
+                    }
+                }
+            }
+        }
+        lowerClassLimits[l][1] = 1;
+        varianceCombinations[l][1] = sumSq - (sum * sum) / w;
+    }
+
+    const classBounds = Array(k + 1).fill(0);
+    classBounds[k] = data[n - 1];
+    let countNum = k;
+    let kIdx = n;
+    while (countNum >= 2) {
+        const id = lowerClassLimits[kIdx][countNum] - 2;
+        classBounds[countNum - 1] = data[Math.max(0, id)];
+        kIdx = lowerClassLimits[kIdx][countNum] - 1;
+        countNum -= 1;
+    }
+    classBounds[0] = data[0];
+
+    const breaks = [];
+    for (let i = 0; i < k; i += 1) {
+        breaks.push({
+            index: i,
+            bawah: classBounds[i],
+            atas: classBounds[i + 1]
+        });
+    }
+    return breaks;
+}
+
+export function indeksKelasJenks(val, breaks = []) {
+    const num = Number(val);
+    if (!Number.isFinite(num) || !breaks.length) return -1;
+    for (let i = 0; i < breaks.length; i += 1) {
+        const b = breaks[i];
+        const isLast = i === breaks.length - 1;
+        if (num <= b.atas || isLast) {
+            return i;
+        }
+    }
+    return breaks.length - 1;
+}
+
+export function warnaKoropletJenks(val, breaks = [], palette = PALET_PRIORITAS_5) {
+    const idx = indeksKelasJenks(val, breaks);
+    if (idx < 0) return "#cbd5e1";
+    return palette[idx] || palette[palette.length - 1];
+}
+
+export function labelKelasPrioritas(val, breaks = []) {
+    const idx = indeksKelasJenks(val, breaks);
+    if (idx < 0) return "-";
+    return LABEL_PRIORITAS_5[idx] || "-";
+}
+
 export const FIELD_JALAN = [
     "highway", "HIGHWAY", "fclass", "FCLASS",
     "Fungsi", "fungsi", "Kelas", "kelas", "REMARK", "kategori"

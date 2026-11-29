@@ -1,4 +1,4 @@
-import { ekstrakNilai, FIELD_NAMA_JALAN, labelKelasJalan } from "./symbology.js";
+import { ekstrakNilai, FIELD_NAMA_JALAN, labelKelasJalan, labelKelasPrioritas } from "./symbology.js";
 
 function formatKoordinat(val) {
     if (val === null || val === undefined || val === "") return "-";
@@ -30,11 +30,13 @@ export function pasangPopupJalan(feature, layer) {
     const p = feature.properties || {};
     const namaJalan = ekstrakNilai(p, FIELD_NAMA_JALAN) || "Jalan Pendukung";
     const kelasHierarki = labelKelasJalan(p);
+    const panjang = p.panjang_m ? `${Number(p.panjang_m).toLocaleString("id-ID")} m` : "-";
 
     layer.bindPopup(`
         <table style="font-size:12px;border-collapse:collapse;line-height:1.5;">
           <tr><td style="padding-right:8px;"><strong>Nama Jalan</strong></td><td>${namaJalan}</td></tr>
           <tr><td style="padding-right:8px;"><strong>Kelas Hierarki</strong></td><td>${kelasHierarki}</td></tr>
+          <tr><td style="padding-right:8px;"><strong>Panjang Segmen</strong></td><td>${panjang}</td></tr>
         </table>
     `);
 }
@@ -42,42 +44,60 @@ export function pasangPopupJalan(feature, layer) {
 export function pasangPopupTipologi(feature, layer) {
     const p = feature.properties || {};
     const kecamatan = p.NAMOBJ || p.WADMKC || "-";
-    const kota = p.WADMKK || "-";
-    const provinsi = p.WADMPR || "-";
-    const panjangArea = formatKoordinat(p.SHAPE_Area);
-    const panjangLength = formatKoordinat(p.SHAPE_Length);
+    const kode = p.KDCPUM || "-";
+    const kota = p.WADMKK || "Kota Bandar Lampung";
+    const provinsi = p.WADMPR || "Lampung";
+    const luasKm2 = p.LUASWH !== undefined && p.LUASWH !== null
+        ? `${Number(p.LUASWH).toFixed(2)} km&sup2;`
+        : "-";
     const tipologi = p.Tipologi || "-";
 
     layer.bindPopup(`
         <table style="font-size:12px;border-collapse:collapse;line-height:1.5;">
-            <tr><td style="padding-right:8px;"><strong>Kecamatan</strong></td><td>${kecamatan}</td></tr>
-            <tr><td style="padding-right:8px;"><strong>Kota</strong></td><td>${kota}</td></tr>
-            <tr><td style="padding-right:8px;"><strong>Provinsi</strong></td><td>${provinsi}</td></tr>
-            <tr><td style="padding-right:8px;"><strong>Panjang Area</strong></td><td>${panjangArea}</td></tr>
-            <tr><td style="padding-right:8px;"><strong>Panjang Length</strong></td><td>${panjangLength}</td></tr>
-            <tr><td style="padding-right:8px;"><strong>Tipologi</strong></td><td>${tipologi}</td></tr>
+            <tr><td style="padding-right:10px;"><strong>Kecamatan</strong></td><td>${kecamatan}</td></tr>
+            <tr><td style="padding-right:10px;"><strong>Kode Wilayah</strong></td><td>${kode}</td></tr>
+            <tr><td style="padding-right:10px;"><strong>Kota / Provinsi</strong></td><td>${kota}, ${provinsi}</td></tr>
+            <tr><td style="padding-right:10px;"><strong>Luas Wilayah</strong></td><td>${luasKm2}</td></tr>
+            <tr><td style="padding-right:10px;"><strong>Tipologi (P2)</strong></td><td>${tipologi}</td></tr>
         </table>
     `);
 }
 
-export function pasangPopupPrioritasRTH(feature, layer) {
+export function pasangPopupP3(feature, layer, fokus = "NDVI") {
     const p = feature.properties || {};
     const kecamatan = p.NAMOBJ || p.WADMKC || "-";
+    const luasKm2 = p.LUASWH !== undefined && p.LUASWH !== null
+        ? `${Number(p.LUASWH).toFixed(2)} km&sup2;`
+        : "-";
+
+    layer.bindPopup(`
+        <div style="font-size:12px;line-height:1.5;min-width:220px;">
+            <div style="font-weight:700;color:#1e3a8a;margin-bottom:4px;">Kec. ${kecamatan} (${fokus})</div>
+            <table style="width:100%;font-size:12px;border-collapse:collapse;">
+                <tr><td style="padding-right:10px;"><strong>Luas Wilayah</strong></td><td>${luasKm2}</td></tr>
+                <tr><td style="padding-right:10px;"><strong>Indeks Vegetasi (NDVI)</strong></td><td>${formatNilaiRTH(p.ndvi_mean, 4)}</td></tr>
+                <tr><td style="padding-right:10px;"><strong>Lahan Terbangun (NDBI)</strong></td><td>${formatNilaiRTH(p.ndbi_mean, 4)}</td></tr>
+                <tr><td style="padding-right:10px;"><strong>Jumlah Penduduk</strong></td><td>${formatNilaiRTH(p.jumlah_penduduk, 0)} jiwa</td></tr>
+                <tr><td style="padding-right:10px;"><strong>Kepadatan Penduduk</strong></td><td>${formatNilaiRTH(p.kepadatan_km2, 0)} jiwa/km&sup2;</td></tr>
+            </table>
+        </div>
+    `);
+}
+
+export function pasangPopupPrioritasRTH(feature, layer, breaksPrioritas = []) {
+    const p = feature.properties || {};
+    const kecamatan = p.NAMOBJ || p.WADMKC || "-";
+    const kelas = p.kelas_prioritas || labelKelasPrioritas(p.skor_rth, breaksPrioritas);
 
     const baris = [
         ["Kecamatan", kecamatan],
-        ["ndvi_mean", formatNilaiRTH(p.ndvi_mean, 4)],
-        ["ndbi_mean", formatNilaiRTH(p.ndbi_mean, 4)],
-        ["jumlah_penduduk", formatNilaiRTH(p.jumlah_penduduk, 0)],
-        ["kepadatan_km2", formatNilaiRTH(p.kepadatan_km2, 0)],
-        ["lst_mean", formatNilaiRTH(p.lst_mean, 4)],
-        ["lst_min", formatNilaiRTH(p.lst_min, 4)],
-        ["lst_max", formatNilaiRTH(p.lst_max, 4)],
-        ["norm_lst", formatNilaiRTH(p.norm_lst, 4)],
-        ["norm_ndbi", formatNilaiRTH(p.norm_ndbi, 4)],
-        ["norm_padat", formatNilaiRTH(p.norm_padat, 4)],
-        ["norm_ndvi", formatNilaiRTH(p.norm_ndvi, 4)],
-        ["skor_rth", formatNilaiRTH(p.skor_rth, 4)]
+        ["Tipologi", p.Tipologi || "-"],
+        ["Suhu Permukaan (LST)", `${formatNilaiRTH(p.lst_mean, 2)} &deg;C`],
+        ["Indeks Vegetasi (NDVI)", formatNilaiRTH(p.ndvi_mean, 4)],
+        ["Lahan Terbangun (NDBI)", formatNilaiRTH(p.ndbi_mean, 4)],
+        ["Kepadatan Penduduk", `${formatNilaiRTH(p.kepadatan_km2, 0)} jiwa/km&sup2;`],
+        ["Skor Prioritas RTH", `<strong>${formatNilaiRTH(p.skor_rth, 4)}</strong>`],
+        ["Kelas Prioritas (Jenks)", `<strong>${kelas}</strong>`]
     ]
         .map(
             ([label, nilai]) =>
@@ -85,7 +105,13 @@ export function pasangPopupPrioritasRTH(feature, layer) {
         )
         .join("");
 
-    layer.bindPopup(
-        `<table style="font-size:12px;border-collapse:collapse;line-height:1.45;">${baris}</table>`
-    );
+    layer.bindPopup(`
+        <div style="font-size:12px;min-width:240px;">
+            <div style="font-weight:700;color:#991b1b;margin-bottom:4px;">P4 &mdash; Prioritas Pengembangan RTH</div>
+            <table style="width:100%;font-size:12px;border-collapse:collapse;line-height:1.45;">${baris}</table>
+            <div style="margin-top:6px;padding-top:4px;border-top:1px solid #e2e8f0;font-size:10.5px;color:#475569;">
+                Bobot: 25% LST + 30% Defisit NDVI + 25% NDBI + 20% Kepadatan
+            </div>
+        </div>
+    `);
 }

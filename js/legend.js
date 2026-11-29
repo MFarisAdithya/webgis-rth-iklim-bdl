@@ -1,3 +1,29 @@
+export function buatHtmlLegendaJenks(judul, breaks = [], palette = [], options = {}) {
+    const { decimals = 2, suffix = "", labels = null } = options;
+    if (!breaks || !breaks.length) {
+        return `<div style="margin-top:6px;font-weight:600;color:#334155;">${judul}</div><div class="legend-item"><span>Memuat...</span></div>`;
+    }
+    const items = [...breaks]
+        .map((b, idx) => ({ b, idx, warna: palette[idx] || palette[palette.length - 1] }))
+        .reverse()
+        .map(({ b, idx, warna }) => {
+            const fmt = (n) => (decimals === 0 ? Math.round(n).toLocaleString("id-ID") : Number(n).toFixed(decimals));
+            const rentang = `${fmt(b.bawah)} &ndash; ${fmt(b.atas)}${suffix}`;
+            const teks = labels && labels[idx] ? `${labels[idx]} (${rentang})` : rentang;
+            return `
+        <div class="legend-item">
+          <span class="swatch" style="background:${warna};border:1px solid #94a3b8;"></span>
+          <span>${teks}</span>
+        </div>
+      `;
+        })
+        .join("");
+    return `
+    <div style="margin-top:6px;font-weight:600;color:#334155;">${judul}</div>
+    ${items}
+  `;
+}
+
 export function buatHtmlLegendaIklimP5(info) {
     if (!info.breaks || !info.breaks.length) {
         return `
@@ -38,8 +64,8 @@ export const BLOK_LEGENDA = {
       <span>Batas 20 Kecamatan</span>
     </div>
   `,
-    "Tipologi Kecamatan": `
-    <div style="margin-top:6px;font-weight:600;color:#334155;">Tipologi Kecamatan</div>
+    "P2 - Tipologi Kecamatan": `
+    <div style="margin-top:6px;font-weight:600;color:#334155;">P2 - Tipologi Kecamatan</div>
     <div class="legend-item"><span class="swatch" style="background:#b91c1c;"></span><span>T1 - Pusat Perkotaan</span></div>
     <div class="legend-item"><span class="swatch" style="background:#f97316;"></span><span>T2 - Perkotaan Padat</span></div>
     <div class="legend-item"><span class="swatch" style="background:#eab308;"></span><span>T3 - Perkotaan Berkembang</span></div>
@@ -58,14 +84,10 @@ export const BLOK_LEGENDA = {
     <div class="legend-item"><span class="swatch" style="background:#dc2626;"></span><span>Lahan Terbangun / Permukiman</span></div>
     <div class="legend-item"><span class="swatch" style="background:#0284c7;"></span><span>Tubuh Air</span></div>
   `,
-    "P2–P4 - Prioritas RTH": `
-    <div style="margin-top:6px;font-weight:600;color:#334155;">P2–P4 - Prioritas RTH</div>
-    <div class="legend-item"><span class="swatch" style="background:#7f1d1d;"></span><span>Sangat Tinggi (&ge; 0.80)</span></div>
-    <div class="legend-item"><span class="swatch" style="background:#dc2626;"></span><span>Tinggi (0.60 &ndash; 0.79)</span></div>
-    <div class="legend-item"><span class="swatch" style="background:#f87171;"></span><span>Sedang (0.40 &ndash; 0.59)</span></div>
-    <div class="legend-item"><span class="swatch" style="background:#fecaca;"></span><span>Rendah (0.20 &ndash; 0.39)</span></div>
-    <div class="legend-item"><span class="swatch" style="background:#fff5f5;border:1px solid #cbd5e1;"></span><span>Sangat Rendah (&lt; 0.20)</span></div>
-  `,
+    "P3a - Indeks Vegetasi (NDVI)": "",
+    "P3b - Lahan Terbangun (NDBI)": "",
+    "P3c - Kepadatan Penduduk": "",
+    "P4 - Prioritas Pengembangan RTH": "",
     "P5 - Iklim Dinamis (ERA5-Land)": buatHtmlLegendaIklimP5({ periode: "2026-09", breaks: [] }),
     "P6 - Jaringan Jalan Pendukung": `
     <div style="margin-top:6px;font-weight:600;color:#334155;">P6 - Jaringan Jalan Pendukung</div>
