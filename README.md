@@ -95,7 +95,6 @@ webgis-rth-iklim-bdl/
 ├── scripts/
 │   └── generate_sql_and_assets.py    # Generator skrip SQL & optimasi aset GeoJSON
 └── docs/
-    ├── peta_cetak/                   # 9 peta cetak 300 DPI (P1–P6) + 1 booklet PDF siap print
     └── screenshots/                  # Dokumentasi tangkapan layar aplikasi
 ```
 
@@ -143,21 +142,3 @@ Agar setiap anggota kelompok dapat menjelaskan bagian kodenya dengan jelas:
 ![Tampilan Utama WebGIS P1-P6](docs/screenshots/01-tampilan-utama.png)
 ![Panel P5 Dinamis dan Grafik Tren](docs/screenshots/02-p5-dinamis.png)
 ![Analisis Spasial Point-in-Polygon dan Buffer](docs/screenshots/03-analisis-spasial.png)
-
----
-
-## 8. Peta Cetak Siap Print (300 DPI — A4 Landscape)
-
-Seluruh layout kartografis P1–P6 (lengkap dengan judul, grid koordinat, skala, arah utara, legenda, dan metadata) tersedia dalam format PDF 300 DPI di folder `docs/peta_cetak/`:
-
-- **Booklet Gabungan (1 File Siap Print Semua 9 Peta):** [`docs/peta_cetak/Kumpulan_Peta_Cetak_IK04_Bandar_Lampung.pdf`](docs/peta_cetak/Kumpulan_Peta_Cetak_IK04_Bandar_Lampung.pdf)
-- **File Satuan per Peta:**
-  1. `P1` — [`P1_Lokasi_Tutupan_Lahan_BDL.pdf`](docs/peta_cetak/P1_Lokasi_Tutupan_Lahan_BDL.pdf)
-  2. `P2` — [`P2_Tipologi_Kewilayahan_BDL.pdf`](docs/peta_cetak/P2_Tipologi_Kewilayahan_BDL.pdf)
-  3. `P3a` — [`P3a_Indeks_Vegetasi_NDVI_BDL.pdf`](docs/peta_cetak/P3a_Indeks_Vegetasi_NDVI_BDL.pdf)
-  4. `P3b` — [`P3b_Indeks_Lahan_Terbangun_NDBI_BDL.pdf`](docs/peta_cetak/P3b_Indeks_Lahan_Terbangun_NDBI_BDL.pdf)
-  5. `P3c` — [`P3c_Kepadatan_Penduduk_BDL.pdf`](docs/peta_cetak/P3c_Kepadatan_Penduduk_BDL.pdf)
-  6. `P3d` — [`P3d_Suhu_Permukaan_LST_BDL.pdf`](docs/peta_cetak/P3d_Suhu_Permukaan_LST_BDL.pdf)
-  7. `P4` — [`P4_Prioritas_Pengembangan_RTH_BDL.pdf`](docs/peta_cetak/P4_Prioritas_Pengembangan_RTH_BDL.pdf)
-  8. `P5` — [`P5_Dinamika_Suhu_Permukaan_2026_BDL.pdf`](docs/peta_cetak/P5_Dinamika_Suhu_Permukaan_2026_BDL.pdf) *(perbandingan Januari vs Oktober 2026, Equal Interval)*
-  9. `P6` — [`P6_Sebaran_RTH_dan_Jalan_BDL.pdf`](docs/peta_cetak/P6_Sebaran_RTH_dan_Jalan_BDL.pdf)
