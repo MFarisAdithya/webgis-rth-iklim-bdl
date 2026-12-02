@@ -1,0 +1,21 @@
+kdcpum,nama_kecamatan,periode,suhu_rata2_c,curah_hujan_mm,sumber,is_simulasi
+18.71.01,Kedaton,2026-11,27.7,196.1,ERA5-Land (Open-Meteo Archive),false
+18.71.02,Sukarame,2026-11,27.7,196.1,ERA5-Land (Open-Meteo Archive),false
+18.71.03,Tanjungkarang Barat,2026-11,26.2,187.5,ERA5-Land (Open-Meteo Archive),false
+18.71.04,Panjang,2026-11,28.1,171.7,ERA5-Land (Open-Meteo Archive),false
+18.71.05,Tanjungkarang Timur,2026-11,27.7,196.1,ERA5-Land (Open-Meteo Archive),false
+18.71.06,Tanjungkarang Pusat,2026-11,27.7,196.1,ERA5-Land (Open-Meteo Archive),false
+18.71.07,Telukbetung Selatan,2026-11,27.67,146.9,ERA5-Land (Open-Meteo Archive),false
+18.71.08,Telukbetung Barat,2026-11,26.9,187.5,ERA5-Land (Open-Meteo Archive),false
+18.71.09,Telukbetung Utara,2026-11,27.67,146.9,ERA5-Land (Open-Meteo Archive),false
+18.71.10,Rajabasa,2026-11,27.7,196.1,ERA5-Land (Open-Meteo Archive),false
+18.71.11,Tanjung Senang,2026-11,27.7,196.1,ERA5-Land (Open-Meteo Archive),false
+18.71.12,Sukabumi,2026-11,27.67,146.9,ERA5-Land (Open-Meteo Archive),false
+18.71.13,Kemiling,2026-11,26.7,205.5,ERA5-Land (Open-Meteo Archive),false
+18.71.14,Labuhan Ratu,2026-11,27.7,196.1,ERA5-Land (Open-Meteo Archive),false
+18.71.15,Way Halim,2026-11,27.7,196.1,ERA5-Land (Open-Meteo Archive),false
+18.71.16,Langkapura,2026-11,26.7,205.5,ERA5-Land (Open-Meteo Archive),false
+18.71.17,Enggal,2026-11,27.67,146.9,ERA5-Land (Open-Meteo Archive),false
+18.71.18,Kedamaian,2026-11,27.7,196.1,ERA5-Land (Open-Meteo Archive),false
+18.71.19,Telukbetung Timur,2026-11,28.42,146.9,ERA5-Land (Open-Meteo Archive),false
+18.71.20,Bumi Waras,2026-11,28.5,146.9,ERA5-Land (Open-Meteo Archive),false
