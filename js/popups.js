@@ -1,167 +1,215 @@
-import { ekstrakNilai, FIELD_NAMA_JALAN, labelKelasJalan, labelKelasPrioritas } from "./symbology.js";
+﻿import {
+    ekstrakNilai,
+    FIELD_NAMA_JALAN,
+    labelKelasJalan,
+    labelKelasPrioritas
+} from "./symbology.js";
 
-function formatKoordinat(val) {
-    if (val === null || val === undefined || val === "") return "-";
-    const num = Number(val);
-    return Number.isNaN(num) ? val : num.toFixed(6);
+// ============================================================================
+// Modul Popup Informasi Layer P1-P6 + Aksi CRUD Titik RTH
+// ============================================================================
+
+export function escapeHtml(val) {
+    if (val === null || val === undefined) return "";
+    return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 }
 
-function formatNilaiRTH(val, decimals = 4) {
+function formatAngka(val, decimals = 2) {
     if (val === null || val === undefined || val === "") return "-";
     const num = Number(val);
-    if (Number.isNaN(num)) return val;
-    if (Number.isInteger(num)) return num.toLocaleString("id-ID");
-    return Number(num.toFixed(decimals)).toString();
+    if (!Number.isFinite(num)) return escapeHtml(val);
+    if (decimals === 0) return Math.round(num).toLocaleString("id-ID");
+    return num.toLocaleString("id-ID", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+    });
+}
+
+function renderPopupTable(title, rows, badgeHtml = "") {
+    const trs = rows
+        .map(
+            ([label, nilai, highlight]) => `
+            <tr${highlight ? ' style="background:#eff6ff;font-weight:600;"' : ""}>
+                <td style="padding:3px 10px 3px 0;color:#475569;white-space:nowrap;">${escapeHtml(label)}</td>
+                <td style="padding:3px 0;color:#0f172a;font-weight:${highlight ? "700" : "500"};">${nilai}</td>
+            </tr>`
+        )
+        .join("");
+
+    return `
+        <div style="min-width:220px;font-family:inherit;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid #e2e8f0;">
+                <strong style="font-size:13px;color:#1e293b;">${escapeHtml(title)}</strong>
+                ${badgeHtml}
+            </div>
+            <table style="width:100%;font-size:12px;border-collapse:collapse;line-height:1.4;">${trs}</table>
+        </div>
+    `;
 }
 
 export function pasangPopup(feature, layer) {
     const props = feature.properties || {};
-    const baris = Object.entries(props)
+    const rows = Object.entries(props)
         .filter(([, v]) => v !== null && v !== undefined && v !== "")
-        .map(([k, v]) => `<tr><td style="padding-right:8px;"><strong>${k}</strong></td><td>${v}</td></tr>`)
-        .join("");
-
-    if (baris) {
-        layer.bindPopup(`<table style="font-size:12px;border-collapse:collapse;">${baris}</table>`);
+        .map(([k, v]) => [k, escapeHtml(v)]);
+    if (rows.length) {
+        layer.bindPopup(renderPopupTable("Informasi Fitur", rows));
     }
 }
 
-export function pasangPopupJalan(feature, layer) {
+export function pasangPopupTutupan(feature, layer) {
     const p = feature.properties || {};
-    const namaJalan = ekstrakNilai(p, FIELD_NAMA_JALAN) || "Jalan Pendukung";
-    const kelasHierarki = labelKelasJalan(p);
-    const panjang = p.panjang_m ? `${Number(p.panjang_m).toLocaleString("id-ID")} m` : "-";
-
-    layer.bindPopup(`
-        <table style="font-size:12px;border-collapse:collapse;line-height:1.5;">
-          <tr><td style="padding-right:8px;"><strong>Nama Jalan</strong></td><td>${namaJalan}</td></tr>
-          <tr><td style="padding-right:8px;"><strong>Kelas Hierarki</strong></td><td>${kelasHierarki}</td></tr>
-          <tr><td style="padding-right:8px;"><strong>Panjang Segmen</strong></td><td>${panjang}</td></tr>
-        </table>
-    `);
+    const html = renderPopupTable("P1/P2 - Tutupan Lahan", [
+        ["Kelas Tutupan", escapeHtml(p.TL || p.tl || "-")],
+        ["Kode Piksel (DN)", escapeHtml(p.DN ?? "-")],
+        ["Luas Total", `${formatAngka(p.luas_ha, 2)} ha`],
+        ["Sumber", "Esri Sentinel-2 10m (2025)"]
+    ]);
+    layer.bindPopup(html);
 }
 
 export function pasangPopupTipologi(feature, layer) {
     const p = feature.properties || {};
-    const kecamatan = p.NAMOBJ || p.WADMKC || "-";
-    const kode = p.KDCPUM || "-";
-    const kota = p.WADMKK || "Kota Bandar Lampung";
-    const provinsi = p.WADMPR || "Lampung";
-    const luasKm2 = p.LUASWH !== undefined && p.LUASWH !== null
-        ? `${Number(p.LUASWH).toFixed(2)} km&sup2;`
-        : "-";
-    const tipologi = p.Tipologi || "-";
+    const kecamatan = p.NAMOBJ || p.nama_kecamatan || p.WADMKC || "-";
+    const luasKm2 = p.luas_km2 ?? p.LUASWH;
 
-    layer.bindPopup(`
-        <table style="font-size:12px;border-collapse:collapse;line-height:1.5;">
-            <tr><td style="padding-right:10px;"><strong>Kecamatan</strong></td><td>${kecamatan}</td></tr>
-            <tr><td style="padding-right:10px;"><strong>Kode Wilayah</strong></td><td>${kode}</td></tr>
-            <tr><td style="padding-right:10px;"><strong>Kota / Provinsi</strong></td><td>${kota}, ${provinsi}</td></tr>
-            <tr><td style="padding-right:10px;"><strong>Luas Wilayah</strong></td><td>${luasKm2}</td></tr>
-            <tr><td style="padding-right:10px;"><strong>Tipologi (P2)</strong></td><td>${tipologi}</td></tr>
-        </table>
-    `);
+    const html = renderPopupTable(`Kecamatan ${kecamatan}`, [
+        ["Kode Wilayah", escapeHtml(p.kdcpum || p.KDCPUM || "-")],
+        ["Kota / Provinsi", `${escapeHtml(p.WADMKK || "Kota Bandar Lampung")}, ${escapeHtml(p.WADMPR || "Lampung")}`],
+        ["Luas Wilayah", `${formatAngka(luasKm2, 2)} km\u00B2`],
+        ["Tipologi (P2)", escapeHtml(p.Tipologi || p.tipologi || "-")]
+    ]);
+    layer.bindPopup(html);
 }
 
-export function pasangPopupP3(feature, layer, fokus = "NDVI") {
+export function pasangPopupP3(feature, layer, activeMetric = "ndvi_mean") {
     const p = feature.properties || {};
-    const kecamatan = p.NAMOBJ || p.WADMKC || "-";
-    const luasKm2 = p.LUASWH !== undefined && p.LUASWH !== null
-        ? `${Number(p.LUASWH).toFixed(2)} km&sup2;`
-        : "-";
+    const kecamatan = p.NAMOBJ || p.nama_kecamatan || "-";
 
-    layer.bindPopup(`
-        <div style="font-size:12px;line-height:1.5;min-width:220px;">
-            <div style="font-weight:700;color:#1e3a8a;margin-bottom:4px;">Kec. ${kecamatan} (${fokus})</div>
-            <table style="width:100%;font-size:12px;border-collapse:collapse;">
-                <tr><td style="padding-right:10px;"><strong>Luas Wilayah</strong></td><td>${luasKm2}</td></tr>
-                <tr><td style="padding-right:10px;"><strong>Indeks Vegetasi (NDVI)</strong></td><td>${formatNilaiRTH(p.ndvi_mean, 4)}</td></tr>
-                <tr><td style="padding-right:10px;"><strong>Lahan Terbangun (NDBI)</strong></td><td>${formatNilaiRTH(p.ndbi_mean, 4)}</td></tr>
-                <tr><td style="padding-right:10px;"><strong>Jumlah Penduduk</strong></td><td>${formatNilaiRTH(p.jumlah_penduduk, 0)} jiwa</td></tr>
-                <tr><td style="padding-right:10px;"><strong>Kepadatan Penduduk</strong></td><td>${formatNilaiRTH(p.kepadatan_km2, 0)} jiwa/km&sup2;</td></tr>
-            </table>
-        </div>
-    `);
+    const html = renderPopupTable(`P3 - ${kecamatan}`, [
+        ["NDVI Rata-rata", formatAngka(p.ndvi_mean, 4), activeMetric === "ndvi_mean"],
+        ["NDBI Rata-rata", formatAngka(p.ndbi_mean, 4), activeMetric === "ndbi_mean"],
+        ["Kepadatan Penduduk", `${formatAngka(p.kepadatan_km2, 0)} jiwa/km\u00B2`, activeMetric === "kepadatan_km2"],
+        ["Jumlah Penduduk", `${formatAngka(p.jumlah_penduduk, 0)} jiwa`, false],
+        ["LST Rata-rata", `${formatAngka(p.lst_mean, 2)} \u00B0C`, activeMetric === "lst_mean"],
+        ["Luas Wilayah", `${formatAngka(p.luas_km2 ?? p.LUASWH, 2)} km\u00B2`, false]
+    ]);
+    layer.bindPopup(html);
 }
 
-export function pasangPopupPrioritasRTH(feature, layer, breaksPrioritas = []) {
+export function pasangPopupPrioritasRTH(feature, layer) {
     const p = feature.properties || {};
-    const kecamatan = p.NAMOBJ || p.WADMKC || "-";
-    const kelas = p.kelas_prioritas || labelKelasPrioritas(p.skor_rth, breaksPrioritas);
+    const kecamatan = p.NAMOBJ || p.nama_kecamatan || "-";
+    const kelas = labelKelasPrioritas(p.skor_rth);
 
-    const baris = [
-        ["Kecamatan", kecamatan],
-        ["Tipologi", p.Tipologi || "-"],
-        ["Suhu Permukaan (LST)", `${formatNilaiRTH(p.lst_mean, 2)} &deg;C`],
-        ["Indeks Vegetasi (NDVI)", formatNilaiRTH(p.ndvi_mean, 4)],
-        ["Lahan Terbangun (NDBI)", formatNilaiRTH(p.ndbi_mean, 4)],
-        ["Kepadatan Penduduk", `${formatNilaiRTH(p.kepadatan_km2, 0)} jiwa/km&sup2;`],
-        ["Skor Prioritas RTH", `<strong>${formatNilaiRTH(p.skor_rth, 4)}</strong>`],
-        ["Kelas Prioritas (Jenks)", `<strong>${kelas}</strong>`]
-    ]
-        .map(
-            ([label, nilai]) =>
-                `<tr><td style="padding-right:10px;"><strong>${label}</strong></td><td>${nilai}</td></tr>`
-        )
-        .join("");
-
-    layer.bindPopup(`
-        <div style="font-size:12px;min-width:240px;">
-            <div style="font-weight:700;color:#991b1b;margin-bottom:4px;">P4 &mdash; Prioritas Pengembangan RTH</div>
-            <table style="width:100%;font-size:12px;border-collapse:collapse;line-height:1.45;">${baris}</table>
-            <div style="margin-top:6px;padding-top:4px;border-top:1px solid #e2e8f0;font-size:10.5px;color:#475569;">
-                Bobot: 25% LST + 30% Defisit NDVI + 25% NDBI + 20% Kepadatan
-            </div>
-        </div>
-    `);
+    const html = renderPopupTable(`P4 Prioritas RTH - ${kecamatan}`, [
+        ["Tipologi", escapeHtml(p.Tipologi || p.tipologi || "-")],
+        ["Skor Prioritas RTH", `${formatAngka(p.skor_rth, 4)} (${kelas})`, true],
+        ["NDVI Rata-rata", formatAngka(p.ndvi_mean, 4)],
+        ["NDBI Rata-rata", formatAngka(p.ndbi_mean, 4)],
+        ["Kepadatan Penduduk", `${formatAngka(p.kepadatan_km2, 0)} jiwa/km\u00B2`],
+        ["Suhu LST Rata-rata", `${formatAngka(p.lst_mean, 2)} \u00B0C`],
+        ["Rentang LST (Min–Maks)", `${formatAngka(p.lst_min, 1)} \u2013 ${formatAngka(p.lst_max, 1)} \u00B0C`],
+        ["Norm (LST / NDBI)", `${formatAngka(p.norm_lst, 3)} / ${formatAngka(p.norm_ndbi, 3)}`],
+        ["Norm (Padat / NDVI)", `${formatAngka(p.norm_padat, 3)} / ${formatAngka(p.norm_ndvi, 3)}`]
+    ]);
+    layer.bindPopup(html);
 }
 
-export function pasangPopupTitikRTH(feature, layer) {
+export function pasangPopupIklimP5(feature, layer) {
     const p = feature.properties || {};
-    const lat = p.lat !== undefined ? Number(p.lat).toFixed(5) : "-";
-    const lng = p.lng !== undefined ? Number(p.lng).toFixed(5) : "-";
-    const luas = p.estimasi_luas_ha !== undefined ? `${Number(p.estimasi_luas_ha).toFixed(2)} Ha` : "-";
+    const kecamatan = p.nama_kecamatan || p.NAMOBJ || "-";
+    const isSim = Boolean(p.is_simulasi);
+    const badge = isSim
+        ? '<span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700;">SIMULASI</span>'
+        : "";
 
-    layer.bindPopup(`
-        <div style="font-size:12px;min-width:225px;line-height:1.45;">
-            <div style="font-weight:700;color:#15803d;margin-bottom:4px;">${p.id_rth || "RTH"} &mdash; ${p.nama_rth || "Ruang Terbuka Hijau"}</div>
-            <table style="width:100%;font-size:12px;border-collapse:collapse;">
-                <tr><td style="padding-right:8px;"><strong>Jenis RTH</strong></td><td>${p.jenis_rth || "-"}</td></tr>
-                <tr><td style="padding-right:8px;"><strong>Kecamatan</strong></td><td>${p.kecamatan || "-"}</td></tr>
-                <tr><td style="padding-right:8px;"><strong>Estimasi Luas</strong></td><td>${luas}</td></tr>
-                <tr><td style="padding-right:8px;"><strong>Koordinat</strong></td><td>${lat}, ${lng}</td></tr>
-                <tr><td style="padding-right:8px;"><strong>Sumber</strong></td><td>${p.sumber || "Digitasi Citra & OSM"}</td></tr>
-            </table>
-        </div>
-    `);
+    const html = renderPopupTable(
+        `P5 Iklim - ${kecamatan}`,
+        [
+            ["Periode", escapeHtml(p.periode || "-"), true],
+            ["Suhu Rata-rata", p.suhu_rata2_c !== null && p.suhu_rata2_c !== undefined ? `${formatAngka(p.suhu_rata2_c, 2)} \u00B0C` : "Belum tersedia"],
+            ["Curah Hujan", p.curah_hujan_mm !== null && p.curah_hujan_mm !== undefined ? `${formatAngka(p.curah_hujan_mm, 1)} mm` : "Belum tersedia"],
+            ["Sumber Data", escapeHtml(p.sumber || "-")]
+        ],
+        badge
+    );
+    layer.bindPopup(html);
 }
 
-export function pasangPopupIklimP5(feature, layer, onSelectKecamatan) {
+export function pasangPopupJalan(feature, layer) {
     const p = feature.properties || {};
-    const kecamatan = p.NAMOBJ || p.WADMKC || "-";
-    const lst = p.suhu_permukaan_c !== null && p.suhu_permukaan_c !== undefined
-        ? `${Number(p.suhu_permukaan_c).toFixed(2)} &deg;C`
-        : "-";
-    const era = p.suhu_udara_era5_c !== null && p.suhu_udara_era5_c !== undefined
-        ? `${Number(p.suhu_udara_era5_c).toFixed(2)} &deg;C`
-        : "-";
-    const hujan = p.curah_hujan_mm !== null && p.curah_hujan_mm !== undefined
-        ? `${Number(p.curah_hujan_mm).toFixed(1)} mm`
-        : "-";
+    const namaJalan = ekstrakNilai(p, FIELD_NAMA_JALAN) || "Ruas Jalan Pendukung";
+    const kelasHierarki = labelKelasJalan(p);
+    const panjang = p.panjang_m !== undefined && p.panjang_m !== null ? `${formatAngka(p.panjang_m, 0)} m` : "-";
 
-    layer.bindPopup(`
-        <div style="font-size:12px;min-width:230px;line-height:1.45;">
-            <div style="font-weight:700;color:#991b1b;margin-bottom:4px;">P5 Iklim Dinamis &mdash; Kec. ${kecamatan}</div>
-            <table style="width:100%;font-size:12px;border-collapse:collapse;">
-                <tr><td style="padding-right:8px;"><strong>Periode</strong></td><td>${p.periode || "-"}</td></tr>
-                <tr><td style="padding-right:8px;"><strong>Suhu Permukaan</strong></td><td><strong>${lst}</strong></td></tr>
-                <tr><td style="padding-right:8px;"><strong>Suhu Udara (ERA5)</strong></td><td>${era}</td></tr>
-                <tr><td style="padding-right:8px;"><strong>Curah Hujan</strong></td><td>${hujan}</td></tr>
-            </table>
+    const html = renderPopupTable("P6 - Jaringan Jalan", [
+        ["Nama Jalan", escapeHtml(namaJalan)],
+        ["Kelas Hierarki", escapeHtml(kelasHierarki)],
+        ["Panjang Segmen", panjang]
+    ]);
+    layer.bindPopup(html);
+}
+
+export function pasangPopupTitikRth(feature, layer, handlers = {}) {
+    const p = feature.properties || {};
+    const isSim = Boolean(p.is_simulasi);
+    const badge = isSim
+        ? '<span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700;">SIMULASI</span>'
+        : "";
+
+    const tableHtml = renderPopupTable(
+        p.nama_rth || "Titik RTH",
+        [
+            ["Kategori", escapeHtml(p.kategori || "-")],
+            ["Luas Perkiraan", p.luas_m2 ? `${formatAngka(p.luas_m2, 0)} m\u00B2` : "-"],
+            ["Sumber", escapeHtml(p.sumber || "-")],
+            ["Koordinat", `${Number(p.lat).toFixed(5)}, ${Number(p.lon).toFixed(5)}`],
+            ["Keterangan", escapeHtml(p.keterangan || "-")]
+        ],
+        badge
+    );
+
+    const actionsHtml = `
+        <div class="popup-actions" style="display:flex;gap:6px;margin-top:8px;padding-top:6px;border-top:1px solid #e2e8f0;">
+            <button type="button" data-rth-action="edit" style="flex:1;padding:4px 8px;font-size:11px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:4px;cursor:pointer;">Edit</button>
+            <button type="button" data-rth-action="buffer" style="flex:1;padding:4px 8px;font-size:11px;border:1px solid #0284c7;background:#e0f2fe;color:#0369a1;border-radius:4px;cursor:pointer;">Buffer</button>
+            <button type="button" data-rth-action="delete" style="flex:1;padding:4px 8px;font-size:11px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:4px;cursor:pointer;">Hapus</button>
         </div>
-    `);
+    `;
 
-    if (typeof onSelectKecamatan === "function") {
-        layer.on("click", () => onSelectKecamatan(kecamatan));
-    }
+    layer.bindPopup(`${tableHtml}${actionsHtml}`);
+
+    layer.on("popupopen", (e) => {
+        const container = e.popup.getElement();
+        if (!container) return;
+
+        const btnEdit = container.querySelector('[data-rth-action="edit"]');
+        const btnBuf = container.querySelector('[data-rth-action="buffer"]');
+        const btnDel = container.querySelector('[data-rth-action="delete"]');
+
+        if (btnEdit && handlers.onEdit) {
+            btnEdit.onclick = () => {
+                layer.closePopup();
+                handlers.onEdit(feature);
+            };
+        }
+        if (btnBuf && handlers.onBuffer) {
+            btnBuf.onclick = () => {
+                layer.closePopup();
+                handlers.onBuffer(p.lon, p.lat, p.nama_rth);
+            };
+        }
+        if (btnDel && handlers.onDelete) {
+            btnDel.onclick = () => {
+                layer.closePopup();
+                handlers.onDelete(feature);
+            };
+        }
+    });
 }
